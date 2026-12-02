@@ -25,15 +25,15 @@
         }
 
         /* ФОН СТРАНИЦЫ (Ваше фото) */
-        body {
+       body {
             font-family: 'Montserrat', sans-serif;
             color: var(--text-main);
             line-height: 1.6;
             background-image: url('IMG_0670.jpg');
-            background-size: 100% auto;
-            background-position: center 100%;
-            background-attachment: fixed; /* Вернули фиксацию фона */
-            background-repeat: no-repeat; /* Чтобы фото не дублировалось */
+            background-size: 100% auto; /* Оставляем ваш масштаб */
+            background-position: center top; /* Прижимаем к верху, чтобы головы не обрезались */
+            background-repeat: no-repeat; /* Запрещаем плитку */
+            background-color: #f7f3ee; /* Добавим цвет на случай пустых полей */
             padding: 40px 20px;
         }
 
@@ -152,10 +152,10 @@
         }
         
         .timeline-time {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 56px;
-            font-weight: 600; /* ИСПРАВЛЕНО: 600, а не 500 */
-            color: var(--maroon);
+            font-family: 'Cormorant Garamond', serif !important; /* !important заставит применить шрифт */
+            font-size: 56px !important;
+            font-weight: 600 !important; 
+            color: var(--maroon) !important;
             margin-bottom: 5px;
             line-height: 1;
         }
