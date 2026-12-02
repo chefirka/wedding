@@ -8,7 +8,7 @@
     <!-- Подключаем красивые шрифты -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
 
     <style>
         /* Цвета сайта */
@@ -33,14 +33,15 @@
             padding: 40px 20px;
         }
 
-        /* НОВЫЙ КЛАСС ДЛЯ ФОНА */
         .bg-image {
-            position: fixed; /* Фиксирует фото */
+            position: fixed; 
             top: 0;
             left: 0;
-            width: 100%; /* Масштаб по ширине */
-            height: auto;
-            z-index: -1; /* Отправляет за карточку */
+            width: 100vw;  /* Занимает 100% ширины экрана */
+            height: 100vh; /* Занимает 100% высоты экрана */
+            object-fit: cover; /* Заполняет экран без искажений */
+            object-position: center 50%; /* <--- ВОТ ЗДЕСЬ МЕНЯЕМ ЦИФРУ */
+            z-index: -1; 
         }
 
         /* ЦЕНТРАЛЬНАЯ КАРТОЧКА */
@@ -158,13 +159,12 @@
         }
         
         .timeline-time {
-            font-family: 'Cormorant Garamond', serif !important;
+            font-family: 'Playfair Display', serif !important; 
             font-size: 56px !important;
-            font-weight: 700 !important; /* Сделали максимально жирным */
+            font-weight: 700 !important; 
             color: var(--maroon) !important;
             margin-bottom: 5px;
             line-height: 1;
-            letter-spacing: 1px; /* Чуть-чуть разрядили буквы */
         }
         
         .timeline-title {
