@@ -1,93 +1,405 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Аня и Максим — 12.09.2026</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Montserrat', sans-serif;
-      background: #f7f3ee;
-      color: #2f2a26;
-      line-height: 1.6;
-    }
-    .hero {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      text-align: center;
-      padding: 40px 20px;
-      background: linear-gradient(rgba(0,0,0,.25), rgba(0,0,0,.25)),
-                  url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80') center/cover;
-      color: #fff;
-    }
-    h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(48px, 10vw, 96px); font-weight: 600; }
-    .date { font-size: 20px; letter-spacing: 4px; margin-top: 16px; }
-    .section { max-width: 720px; margin: 0 auto; padding: 64px 20px; text-align: center; }
-    h2 { font-family: 'Cormorant Garamond', serif; font-size: 40px; margin-bottom: 20px; }
-    .countdown { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }
-    .countdown div { min-width: 80px; }
-    .countdown span { display: block; font-size: 36px; font-weight: 600; }
-    .btn {
-      display: inline-block;
-      margin-top: 24px;
-      padding: 14px 32px;
-      background: #2f2a26;
-      color: #fff;
-      text-decoration: none;
-      border-radius: 999px;
-      letter-spacing: 1px;
-    }
-    iframe { width: 100%; height: 320px; border: 0; border-radius: 16px; margin-top: 20px; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кирилл & Ира — 15 июля 2027</title>
+    
+    <!-- Подключаем красивые шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+
+    <style>
+        /* Цвета сайта */
+        :root {
+            --maroon: #6b1c23; /* Бордовый цвет */
+            --bg-card: #fdfbf7; /* Цвет карточки (кремовый) */
+            --text-main: #332b2b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* ФОН СТРАНИЦЫ (Ваше фото) */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-main);
+            line-height: 1.6;
+            /* Сюда вставьте ссылку на ваше фото для фона */
+            background-image: url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Фон не двигается при скролле */
+            padding: 40px 20px;
+        }
+
+        /* ЦЕНТРАЛЬНАЯ КАРТОЧКА */
+        .card {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: var(--bg-card);
+            border-radius: 20px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* ОБЩИЕ СТИЛИ ДЛЯ ТЕКСТА */
+        h1, h2, h3 {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--maroon);
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .section {
+            padding: 50px 30px;
+            text-align: center;
+            border-bottom: 1px solid rgba(107, 28, 35, 0.1);
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 30px 0;
+            color: var(--maroon);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 14px;
+            letter-spacing: 2px;
+        }
+
+        .divider::before, .divider::after {
+            content: "";
+            height: 1px;
+            width: 60px;
+            background-color: rgba(107, 28, 35, 0.3);
+            margin: 0 15px;
+        }
+
+        /* --- СЕКЦИЯ 1: ТИТУЛЬНАЯ --- */
+        .hero {
+            padding: 80px 20px;
+            text-align: center;
+        }
+        .hero-subtitle {
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            color: #777;
+        }
+        .hero h1 {
+            font-size: 72px;
+            line-height: 1.1;
+            margin-bottom: 10px;
+        }
+        .hero-date {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-style: italic;
+            color: var(--maroon);
+            margin-top: 20px;
+        }
+
+        /* --- СЕКЦИЯ 2: КАЛЕНДАРЬ --- */
+        .calendar {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 15px;
+            padding: 20px;
+            max-width: 300px;
+            margin: 20px auto;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.03);
+        }
+        .calendar h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            font-size: 14px;
+        }
+        .calendar-grid span {
+            color: #999;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+        .calendar-grid div {
+            padding: 5px;
+            border-radius: 50%;
+        }
+        .calendar-grid .active {
+            background-color: var(--maroon);
+            color: white;
+            font-weight: bold;
+        }
+
+        /* --- СЕКЦИЯ 3: ТАЙМИНГ --- */
+        .timeline-item {
+            margin-bottom: 40px;
+        }
+        .timeline-time {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 36px;
+            color: var(--maroon);
+            margin-bottom: 5px;
+        }
+        .timeline-title {
+            font-weight: 400;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+        .timeline-location {
+            font-size: 13px;
+            color: #777;
+        }
+
+        /* --- СЕКЦИЯ 4: ФОТО (Круглые) --- */
+        .circle-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 20px auto;
+            display: block;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* --- СЕКЦИЯ 5: АНКЕТА ГОСТЯ --- */
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            color: #777;
+            margin-bottom: 5px;
+        }
+        input[type="text"], select {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-family: 'Montserrat', sans-serif;
+            background-color: #fff;
+            font-size: 14px;
+        }
+        .btn {
+            display: inline-block;
+            background-color: var(--maroon);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: 1px;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+        .btn:hover {
+            background-color: #4a1116;
+        }
+
+        /* --- СЕКЦИЯ 6: ТАЙМЕР --- */
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .countdown-block {
+            background: rgba(107, 28, 35, 0.05);
+            padding: 10px;
+            border-radius: 10px;
+            min-width: 60px;
+        }
+        .countdown-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            color: var(--maroon);
+            line-height: 1;
+        }
+        .countdown-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            color: #777;
+            margin-top: 5px;
+        }
+    </style>
 </head>
 <body>
 
-  <header class="hero">
-    <div>
-      <h1>Аня & Максим</h1>
-      <p class="date">12 сентября 2026</p>
+    <!-- Начало центральной карточки -->
+    <div class="card">
+
+        <!-- Титульная часть -->
+        <div class="hero">
+            <p class="hero-subtitle">Приглашаем<br>на нашу свадьбу</p>
+            <h1>Кирилл<br>&<br>Ира</h1>
+            <p class="hero-date">15 июля 2027 · 10:45</p>
+        </div>
+
+        <!-- Календарь -->
+        <div class="section">
+            <p>Мы решили пожениться!</p>
+            <p style="margin-bottom: 20px;">Приглашаем тебя разделить с нами это радостное событие :)</p>
+            <h2>С любовью, Кирилл & Ира</h2>
+            
+            <div class="calendar">
+                <h3>Июль 2027</h3>
+                <div class="calendar-grid">
+                    <span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span>
+                    <div>28</div><div>29</div><div>30</div><div>1</div><div>2</div><div>3</div><div>4</div>
+                    <div>5</div><div>6</div><div>7</div><div>8</div><div>9</div><div>10</div><div>11</div>
+                    <div>12</div><div>13</div><div>14</div><div class="active">15</div><div>16</div><div>17</div><div>18</div>
+                    <div>19</div><div>20</div><div>21</div><div>22</div><div>23</div><div>24</div><div>25</div>
+                </div>
+            </div>
+            <div class="divider">К & И</div>
+        </div>
+
+        <!-- Программа дня -->
+        <div class="section">
+            <h2 style="font-size: 40px; margin-bottom: 30px;">Программа дня</h2>
+            
+            <div class="timeline-item">
+                <div class="timeline-time">10:45</div>
+                <div class="timeline-title">Сбор гостей</div>
+                <div class="timeline-location">Санкт-Петербург, ул. Фурштатская, д.52</div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-time">11:00</div>
+                <div class="timeline-title">Церемония бракосочетания</div>
+                <div class="timeline-location">Санкт-Петербург, ул. Фурштатская, д.52</div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-time">00:00</div>
+                <div class="timeline-title">Банкет*</div>
+                <div class="timeline-location">наб. Обводного канала 199 *Время уточняется</div>
+            </div>
+            
+            <div class="divider">К & И</div>
+        </div>
+
+        <!-- Локации -->
+        <div class="section">
+            <h2 style="font-size: 36px; margin-bottom: 20px;">Где всё произойдёт</h2>
+            
+            <!-- Замените ссылку в src на ваше фото -->
+            <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=400&q=80" alt="Дворец" class="circle-img">
+            <h3 style="font-size: 20px;">ДВОРЕЦ БРАКОСОЧЕТАНИЯ №2</h3>
+            <p style="font-size: 14px; margin: 10px 0;">Санкт-Петербург, ул. Фурштатская, д.52</p>
+            <a href="#" class="btn" style="font-size: 12px; padding: 10px 20px;">СМОТРЕТЬ НА КАРТЕ</a>
+            
+            <div style="margin-top: 40px;">
+                <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=400&q=80" alt="Лофт" class="circle-img">
+                <h3 style="font-size: 20px;">ЛОФТ "ВЕСЕННИЙ НА КРЫШЕ"</h3>
+                <p style="font-size: 14px; margin: 10px 0;">Санкт-Петербург, наб. Обводного канала, д. 199</p>
+                <a href="#" class="btn" style="font-size: 12px; padding: 10px 20px;">СМОТРЕТЬ НА КАРТЕ</a>
+            </div>
+        </div>
+
+        <!-- Дресс-код -->
+        <div class="section">
+            <h2 style="font-size: 40px; margin-bottom: 10px;">Дресс-код</h2>
+            <p style="font-size: 14px; margin-bottom: 20px;">Праздничный! Без ограничений по цветовой гамме</p>
+            <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80" alt="Пара" style="width: 100%; border-radius: 20px; max-width: 300px; margin: 0 auto; display: block;">
+            <div class="divider">К & И</div>
+        </div>
+
+        <!-- Анкета гостя (RSVP) -->
+        <div class="section">
+            <h2 style="font-size: 36px; margin-bottom: 10px;">Анкета гостя</h2>
+            <p style="font-size: 14px; margin-bottom: 20px;">Пожалуйста, заполните анкету до 15 мая 2027<br>Просим вас ответить на несколько вопросов</p>
+            
+            <!-- Это просто ВНЕШНИЙ ВИД формы. Чтобы ответы приходили вам, лучше использовать Google Forms или Formspree (см. ниже) -->
+            <div class="form-group">
+                <label>Имя и фамилия</label>
+                <input type="text" placeholder="Анна Иванова">
+            </div>
+            <div class="form-group">
+                <label>Вы придёте?</label>
+                <select>
+                    <option>Приду</option>
+                    <option>Не смогу</option>
+                    <option>Возможно</option>
+                </select>
+            </div>
+            <button class="btn">Отправить</button>
+        </div>
+
+        <!-- Таймер -->
+        <div class="section" style="background-color: rgba(107, 28, 35, 0.03);">
+            <h2 style="font-size: 36px; margin-bottom: 10px;">До скорой встречи!</h2>
+            <p style="font-size: 16px;">До свадьбы осталось:</p>
+            
+            <div class="countdown" id="countdown">
+                <div class="countdown-block">
+                    <div class="countdown-num" id="days">0</div>
+                    <div class="countdown-label">дней</div>
+                </div>
+                <div class="countdown-block">
+                    <div class="countdown-num" id="hours">0</div>
+                    <div class="countdown-label">часов</div>
+                </div>
+                <div class="countdown-block">
+                    <div class="countdown-num" id="minutes">0</div>
+                    <div class="countdown-label">минут</div>
+                </div>
+                <div class="countdown-block">
+                    <div class="countdown-num" id="seconds">0</div>
+                    <div class="countdown-label">секунд</div>
+                </div>
+            </div>
+            
+            <p style="margin-top: 30px; font-family: 'Cormorant Garamond', serif; font-size: 24px; color: var(--maroon);">Ждём вас!</p>
+        </div>
+
     </div>
-  </header>
+    <!-- Конец центральной карточки -->
 
-  <section class="section">
-    <h2>До нашей свадьбы осталось</h2>
-    <div class="countdown" id="countdown">
-      <div><span id="days">0</span>дней</div>
-      <div><span id="hours">0</span>часов</div>
-      <div><span id="minutes">0</span>минут</div>
-    </div>
-  </section>
+    <!-- Скрипт для таймера -->
+    <script>
+        const weddingDate = new Date('2027-07-15T10:45:00').getTime();
 
-  <section class="section">
-    <h2>Место</h2>
-    <p>Загородный клуб «Море», набережная 1</p>
-    <iframe src="https://www.google.com/maps/embed?pb=ВАШ_КОД_КАРТЫ" loading="lazy"></iframe>
-  </section>
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
 
-  <section class="section">
-    <h2>Подтвердите присутствие</h2>
-    <p>Пожалуйста, ответьте до 1 августа 2026 года.</p>
-    <a class="btn" href="https://forms.gle/ВАША_ССЫЛКА_НА_GOOGLE_FORM" target="_blank">Ответить на приглашение</a>
-  </section>
+            if (distance < 0) {
+                document.getElementById('countdown').innerHTML = "<p>Этот день настал!</p>";
+                return;
+            }
 
-  <script>
-    const weddingDate = new Date('2026-09-12T15:00:00');
-    function updateCountdown() {
-      const diff = weddingDate - new Date();
-      if (diff <= 0) {
-        document.getElementById('countdown').innerHTML = '<p>Этот день настал!</p>';
-        return;
-      }
-      document.getElementById('days').textContent = Math.floor(diff / 86400000);
-      document.getElementById('hours').textContent = Math.floor(diff / 3600000) % 24;
-      document.getElementById('minutes').textContent = Math.floor(diff / 60000) % 60;
-    }
-    updateCountdown();
-    setInterval(updateCountdown, 60000);
-  </script>
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
+            document.getElementById('days').innerText = days;
+            document.getElementById('hours').innerText = hours;
+            document.getElementById('minutes').innerText = minutes;
+            document.getElementById('seconds').innerText = seconds;
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+    </script>
 </body>
 </html>
