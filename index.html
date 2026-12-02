@@ -145,26 +145,41 @@
             font-weight: bold;
         }
 
-        /* --- СЕКЦИЯ 3: ТАЙМИНГ --- */
+         /* --- СЕКЦИЯ 3: ТАЙМИНГ --- */
         .timeline-item {
             margin-bottom: 40px;
+            text-align: center;
         }
+        
         .timeline-time {
             font-family: 'Cormorant Garamond', serif;
-            font-size: 36px;
+            font-size: 56px; /* Увеличили размер (было 36px) */
+            font-weight: 500; /* Сделали чуть плотнее */
             color: var(--maroon);
             margin-bottom: 5px;
+            line-height: 1;
         }
+        
         .timeline-title {
             font-weight: 400;
-            font-size: 16px;
+            font-size: 18px; /* Чуть увеличили заголовок */
             margin-bottom: 5px;
         }
+        
         .timeline-location {
-            font-size: 13px;
+            font-size: 14px;
             color: #777;
         }
 
+        /* Вертикальная линия между событиями --- */
+        .timeline-item:not(:last-child)::after {
+            content: "";
+            display: block;
+            width: 1px;
+            height: 40px; /* Высота линии */
+            background-color: rgba(107, 28, 35, 0.3); /* Цвет линии (полупрозрачный бордовый) */
+            margin: 20px auto 0; /* Отступы: сверху 20px, снизу 0 */
+        }
         /* --- СЕКЦИЯ 4: ФОТО (Круглые) --- */
         .circle-img {
             width: 200px;
@@ -291,7 +306,7 @@
             <div class="timeline-item">
                 <div class="timeline-time">00:00</div>
                 <div class="timeline-title">Банкет*</div>
-                <div class="timeline-location">наб. Обводного канала 199 *Время уточняется</div>
+                <div class="timeline-location">наб. Обводного канала 199<br>*Время уточняется</div>
             </div>
             
             <div class="divider">К & И</div>
