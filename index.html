@@ -8,7 +8,7 @@
     <!-- Подключаем красивые шрифты -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
 
     <style>
         /* Цвета сайта */
@@ -29,12 +29,18 @@
             font-family: 'Montserrat', sans-serif;
             color: var(--text-main);
             line-height: 1.6;
-            background-image: url('IMG_0670.jpg');
-            background-size: 100% auto; /* Оставляем ваш масштаб */
-            background-position: center top; /* Прижимаем к верху, чтобы головы не обрезались */
-            background-repeat: no-repeat; /* Запрещаем плитку */
-            background-color: #f7f3ee; /* Добавим цвет на случай пустых полей */
+            background-color: #f7f3ee; /* Добавили цвет на случай пустых полей */
             padding: 40px 20px;
+        }
+
+        /* НОВЫЙ КЛАСС ДЛЯ ФОНА */
+        .bg-image {
+            position: fixed; /* Фиксирует фото */
+            top: 0;
+            left: 0;
+            width: 100%; /* Масштаб по ширине */
+            height: auto;
+            z-index: -1; /* Отправляет за карточку */
         }
 
         /* ЦЕНТРАЛЬНАЯ КАРТОЧКА */
@@ -152,12 +158,13 @@
         }
         
         .timeline-time {
-            font-family: 'Cormorant Garamond', serif !important; /* !important заставит применить шрифт */
+            font-family: 'Cormorant Garamond', serif !important;
             font-size: 56px !important;
-            font-weight: 600 !important; 
+            font-weight: 700 !important; /* Сделали максимально жирным */
             color: var(--maroon) !important;
             margin-bottom: 5px;
             line-height: 1;
+            letter-spacing: 1px; /* Чуть-чуть разрядили буквы */
         }
         
         .timeline-title {
@@ -258,7 +265,7 @@
     </style>
 </head>
 <body>
-
+<img src="IMG_0670.jpg" class="bg-image" alt="Фон">
     <!-- Начало центральной карточки -->
     <div class="card">
 
