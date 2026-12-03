@@ -7,7 +7,6 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- Добавили Marck Script для красивой русской буквы "и" -->
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;600&family=Marck+Script&display=swap" rel="stylesheet">
 
     <style>
@@ -76,7 +75,6 @@
             text-align: center;
         }
 
-        /* ===== БУКВА "И" В СТИЛЕ MARCK SCRIPT ===== */
         .amp {
             font-family: 'Marck Script', cursive;
             font-weight: 400;
@@ -89,7 +87,7 @@
         }
 
         .section {
-            padding: 30px 30px 50px; /* Уменьшили верхний отступ */
+            padding: 30px 30px 50px;
             text-align: center;
             border-bottom: 1px solid rgba(107, 28, 35, 0.1);
         }
@@ -110,14 +108,13 @@
         }
 
         /* ===== ТИТУЛЬНАЯ ===== */
-        .hero { padding: 60px 20px 0; text-align: center; } /* Убрали нижний паддинг */
+        .hero { padding: 60px 20px 0; text-align: center; }
         
         .hero-subtitle {
             font-family: 'Playfair Display', serif;
             font-size: 20px;
             font-style: italic;
             letter-spacing: 1px;
-            text-transform: none;
             margin-bottom: 25px;
             color: var(--maroon);
             line-height: 1.4;
@@ -125,17 +122,15 @@
         
         .hero h1 { font-size: 54px; line-height: 1.1; margin-bottom: 10px; }
         
-        /* Сдвиг имен в стороны */
         .name-k { display: inline-block; transform: translateX(-25px); }
         .name-i { display: inline-block; transform: translateX(25px); }
         
-        /* Обрезка верхних 20% фото через object-fit и фиксированную высоту */
         .hero-img {
             width: 100%;
             max-width: 300px;
             height: 350px;
             object-fit: cover;
-            object-position: center 80%; /* Фокус на нижнюю часть фото */
+            object-position: center 80%;
             border-radius: 20px;
             margin: 20px auto 0;
             display: block;
@@ -148,7 +143,7 @@
             font-style: italic;
             color: var(--maroon);
             margin-top: 25px;
-            margin-bottom: 10px; /* Уменьшили пробел снизу */
+            margin-bottom: 10px;
             letter-spacing: 0.5px;
         }
 
@@ -177,8 +172,6 @@
             position: relative;
         }
         .calendar-grid .active { color: white; font-weight: bold; z-index: 1; }
-        
-        /* Сердечко на ПК */
         .calendar-grid .active::before {
             content: "♥";
             color: var(--maroon);
@@ -244,6 +237,74 @@
         }
         .btn:hover { background-color: #4a1116; }
 
+        /* ===== КАСТОМНАЯ АНКЕТА (RSVP) ===== */
+        .rsvp-form {
+            max-width: 400px;
+            margin: 0 auto;
+            text-align: left;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--maroon);
+        }
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid rgba(107, 28, 35, 0.2);
+            border-radius: 10px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            color: var(--text-main);
+            background-color: #fff;
+            transition: border-color 0.3s ease;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--maroon);
+        }
+        textarea.form-control {
+            resize: vertical;
+            min-height: 80px;
+        }
+        .radio-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 5px;
+        }
+        .radio-label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 400 !important;
+            color: var(--text-main) !important;
+        }
+        .radio-label input {
+            margin-right: 8px;
+            accent-color: var(--maroon);
+        }
+        .form-submit {
+            width: 100%;
+            margin-top: 10px;
+        }
+        .form-success {
+            display: none;
+            padding: 20px;
+            background-color: rgba(107, 28, 35, 0.05);
+            border: 1px solid rgba(107, 28, 35, 0.2);
+            border-radius: 10px;
+            color: var(--maroon);
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            text-align: center;
+        }
+
         /* ===== ТАЙМЕР ===== */
         .countdown {
             display: flex; justify-content: center; gap: 15px; margin-top: 20px;
@@ -303,11 +364,7 @@
             .timeline-time { font-size: 48px; }
             .timeline-time.tbd { font-size: 40px; }
             .music-btn { top: 16px; right: 16px; width: 48px; height: 48px; }
-            
-            /* Уменьшаем сердечко в календаре для мобильных */
-            .calendar-grid .active::before {
-                font-size: 40px;
-            }
+            .calendar-grid .active::before { font-size: 40px; }
         }
     </style>
 </head>
@@ -401,12 +458,61 @@
             <div class="divider">К <span class="amp">и</span> И</div>
         </div>
 
+        <!-- НОВАЯ КРАСИВАЯ АНКЕТА -->
         <div class="section">
             <h2 style="font-size: 36px; margin-bottom: 10px;">Анкета гостя</h2>
-            <p style="font-size: 14px; margin-bottom: 20px;">Пожалуйста, заполните анкету до 15 мая 2027</p>
-            <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSc7-hwpTqBhKJCL3WuzZQgCHsnaJvNusxmwuBfX0B3ViOiCSA/viewform?embedded=true"
-                    width="100%" height="750" frameborder="0" marginheight="0" marginwidth="0"
-                    style="border-radius: 15px; background: #fff; max-width: 100%;">Загрузка…</iframe>
+            <p style="font-size: 14px; margin-bottom: 25px;">Пожалуйста, заполните анкету до 15 мая 2027</p>
+            
+            <form id="rsvp-form" class="rsvp-form">
+                <div class="form-group">
+                    <label for="name">Ваши имя и фамилия *</label>
+                    <input type="text" id="name" name="name" class="form-control" required placeholder="Иван Иванов">
+                </div>
+
+                <div class="form-group">
+                    <label>Вы сможете прийти? *</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="attendance" value="Приду" required> Да, приду
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="attendance" value="Не смогу"> К сожалению, нет
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="guests">Сколько вас будет? *</label>
+                    <select id="guests" name="guests" class="form-control" required>
+                        <option value="" disabled selected>Выберите вариант</option>
+                        <option value="1">Приду один(а)</option>
+                        <option value="2">Нас двое</option>
+                        <option value="3">Нас трое</option>
+                        <option value="4+">Нас четверо или больше</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="drinks">Какие напитки вы предпочитаете?</label>
+                    <select id="drinks" name="drinks" class="form-control">
+                        <option value="Вино" selected>Вино</option>
+                        <option value="Шампанское">Шампанское</option>
+                        <option value="Крепкий алкоголь">Крепкий алкоголь</option>
+                        <option value="Безалкогольные">Только безалкогольные</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="comments">Пожелания по еде или аллергии</label>
+                    <textarea id="comments" name="comments" class="form-control" placeholder="Например: вегетарианское меню, аллергия на орехи..."></textarea>
+                </div>
+
+                <button type="submit" class="btn form-submit" id="submit-btn">ОТПРАВИТЬ АНКЕТУ</button>
+            </form>
+
+            <div id="form-success" class="form-success">
+                Спасибо! Ваша анкета отправлена. Ждём вас!
+            </div>
         </div>
 
         <div class="section" style="background-color: rgba(107, 28, 35, 0.03);">
@@ -444,11 +550,9 @@
         (function () {
             const btn = document.getElementById('music-btn');
             const icon = document.getElementById('music-icon');
-            
             const audio = new Audio('snowsong.mp3?v=2');
             audio.loop = true;
             audio.volume = 0.7;
-            
             let playing = false;
             const PLAY_PATH = 'M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z';
             const PAUSE_PATH = 'M6 19h4V5H6v14zm8-14v14h4V5h-4z';
@@ -462,9 +566,7 @@
                     audio.play().then(() => {
                         icon.innerHTML = `<path d="${PAUSE_PATH}"/>`;
                         btn.classList.add('playing');
-                    }).catch(err => {
-                        console.error('Ошибка воспроизведения:', err);
-                    });
+                    }).catch(err => console.error(err));
                 }
                 playing = !playing;
             });
@@ -480,6 +582,36 @@
                 .replace(/[<>&"']/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]));
             document.getElementById('guest-greeting').innerHTML = `${safe},<br>приглашаем<br>на нашу свадьбу`;
         })();
+
+        // --- ОТПРАВКА АНКЕТЫ В GOOGLE ТАБЛИЦУ ---
+        // ВАЖНО: Сюда нужно вставить ссылку, которую вы получите после настройки Google Apps Script (см. инструкцию ниже)
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw3wOoKNqeIXPfomd4wzKBOcJ4Y-BrOpb1KzMoIHzOVyvrRRQwZId_C77T_cYwBNjJn/exec";
+
+        document.getElementById('rsvp-form').addEventListener('submit', function(e) {
+            e.preventDefault(); // Останавливаем стандартную перезагрузку страницы
+            
+            const submitBtn = document.getElementById('submit-btn');
+            submitBtn.innerText = "ОТПРАВКА...";
+            submitBtn.disabled = true;
+
+            const formData = new FormData(this);
+
+            fetch(SCRIPT_URL, {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => {
+                // Скрываем форму и показываем сообщение об успехе
+                document.getElementById('rsvp-form').style.display = 'none';
+                document.getElementById('form-success').style.display = 'block';
+            })
+            .catch(error => {
+                console.error('Ошибка:', error);
+                alert('Произошла ошибка при отправке. Пожалуйста, попробуйте еще раз.');
+                submitBtn.innerText = "ОТПРАВИТЬ АНКЕТУ";
+                submitBtn.disabled = false;
+            });
+        });
     </script>
 </body>
 </html>
