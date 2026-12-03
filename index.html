@@ -16,17 +16,17 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Добавили Great Vibes для мобильной обложки и Lora для даты -->
+<!-- Подключили Great Vibes (похож на Snell) и Lora -->
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{--maroon:#6b1c23;--bg-card:#fdfbf7;--text-main:#332b2b}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Montserrat',sans-serif;color:var(--text-main);line-height:1.6;background-color:#f7f3ee;padding:40px 20px}
 
-/* БЛОКИРОВКА СКРОЛЛА, ПОКА ОТКРЫТА ОБЛОЖКА */
+/* БЛОКИРОВКА СКРОЛЛА */
 body.locked { overflow: hidden; }
 
-/* ОБЛОЖКА ДЛЯ МОБИЛЬНЫХ (по умолчанию скрыта) */
+/* ОБЛОЖКА ДЛЯ МОБИЛЬНЫХ */
 .cover { display: none; }
 @media (max-width: 768px) {
   .cover {
@@ -34,60 +34,86 @@ body.locked { overflow: hidden; }
     position: fixed;
     inset: 0;
     z-index: 9999;
-    background: url('IMG_0670.jpg') center 15% / cover no-repeat;
+    background: #1a1a1a;
     color: #fff;
-    align-items: center;
-    justify-content: center;
     text-align: center;
     transition: opacity 0.8s ease;
+  }
+  /* Размытый фон на весь экран, чтобы не было черных полос */
+  .cover::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url('IMG_0670.jpg') center center / cover;
+    filter: blur(15px) brightness(0.4);
+    z-index: 1;
+  }
+  /* Само фото целиком, без обрезки */
+  .cover-img {
+    position: absolute;
+    inset: 0;
+    background: url('IMG_0670.jpg') center center / contain no-repeat;
+    z-index: 2;
   }
   .cover-overlay {
     position: absolute;
     inset: 0;
-    background: rgba(0,0,0,0.4);
+    background: rgba(0,0,0,0.2);
+    z-index: 3;
   }
   .cover-content {
     position: relative;
-    z-index: 1;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10vh 20px 8vh 20px; /* Верхний текст прижат к верху */
+    width: 100%;
+    height: 100%;
+  }
+  .cover-top {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 20px;
-    width: 100%;
   }
   .cover-subtitle {
     font-family: 'Montserrat', sans-serif;
     font-size: 10px;
     letter-spacing: 2px;
     line-height: 1.6;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
     color: #f0f0f0;
     text-transform: uppercase;
   }
   .cover-names {
     font-family: 'Snell Roundhand', 'Great Vibes', cursive;
-    font-size: 76px;
-    line-height: 0.9;
+    font-size: 80px;
+    line-height: 0.85;
     color: #fff;
     font-weight: 400;
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin-bottom: 25px;
-    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    text-shadow: 0 2px 10px rgba(0,0,0,0.4);
   }
   .cover-amp {
-    font-family: 'Playfair Display', serif;
-    font-size: 32px;
-    margin: 8px 0;
-    font-style: italic;
+    font-family: 'Snell Roundhand', 'Great Vibes', cursive;
+    font-size: 45px;
+    margin: 5px 0;
+    font-style: normal;
     font-weight: 400;
+  }
+  .cover-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
   .cover-date {
     font-family: 'Lora', serif;
     font-style: italic;
     font-size: 20px;
-    margin-bottom: 50px;
+    margin-bottom: 30px;
   }
   .cover-btn {
     background: none;
@@ -117,6 +143,27 @@ body.locked { overflow: hidden; }
   /* Скрываем старый заголовок на мобилке, чтобы не было дубля */
   .hero { display: none; }
 }
+
+/* КНОПКА ВОЗВРАТА (СВЕРНУТЬ) */
+.back-btn {
+  display: none; /* Появится только после открытия обложки */
+  position: fixed;
+  top: 24px;
+  left: 24px;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--maroon);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+  z-index: 1000;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+.back-btn:hover { background: #4a1116; transform: scale(1.08); }
 
 /* ФОН */
 .bg-wrapper{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:-1;overflow:hidden;background:#2a2020}
@@ -165,7 +212,7 @@ h1,h2,h3{font-family:'Playfair Display',serif;color:var(--maroon);font-weight:60
 
 .amp-small{font-family:inherit;font-style:normal;font-size:1em;color:inherit;margin:0 0.2em}
 
-/* ТИТУЛЬНАЯ */
+/* ТИТУЛЬНАЯ (ПК) */
 .hero{padding:60px 20px 10px;text-align:center}
 .hero-subtitle{
   font-family:'Montserrat',sans-serif;
@@ -177,21 +224,24 @@ h1,h2,h3{font-family:'Playfair Display',serif;color:var(--maroon);font-weight:60
   color:var(--text-main);
   line-height:1.5;
 }
+
+/* ЗАГОЛОВОК ШРИФТОМ SNELL ROUNDHAND */
 .hero-title{display:flex;flex-direction:column;align-items:center;margin-bottom:10px}
 .hero-title .name{
   display:block;
-  font-family:'Lora',serif;
-  font-size:clamp(38px,10vw,54px);
+  font-family:'Snell Roundhand', 'Great Vibes', cursive;
+  font-size:clamp(50px, 12vw, 70px);
   line-height:1.1;
   color:var(--maroon);
+  font-weight:400;
 }
 .hero-title .amp{
-  font-family:'Lora',serif;
-  font-style:italic;
+  font-family:'Snell Roundhand', 'Great Vibes', cursive;
+  font-style:normal;
   font-weight:400;
-  font-size:clamp(28px,7vw,38px);
+  font-size:clamp(32px, 8vw, 45px);
   line-height:1;
-  margin:4px 0;
+  margin:0;
   color:var(--maroon);
 }
 .hero-img{width:100%;max-width:300px;height:280px;object-fit:cover;object-position:center bottom;border-radius:20px;margin:20px auto 0;display:block;box-shadow:0 10px 20px rgba(0,0,0,0.1)}
@@ -265,6 +315,7 @@ body{padding:20px 32px}
 .timeline-time{font-size:48px}
 .timeline-time.tbd{font-size:40px}
 .music-btn{top:16px;right:16px;width:48px;height:48px}
+.back-btn{top:16px;left:16px;width:48px;height:48px}
 .calendar-grid .active::before{font-size:40px}
 
 .hero-img{max-width:100%;width:100%;height:auto;margin:20px auto 0;border-radius:16px;}
@@ -279,21 +330,33 @@ body{padding:20px 32px}
 
 <!-- МОБИЛЬНАЯ ОБЛОЖКА -->
 <div id="cover" class="cover">
+  <div class="cover-img"></div>
   <div class="cover-overlay"></div>
   <div class="cover-content">
-    <div class="cover-subtitle">Приглашаем<br>на нашу свадьбу!</div>
-    <div class="cover-names">
-      <span>Кирилл</span>
-      <span class="cover-amp">&amp;</span>
-      <span>Ира</span>
+    <div class="cover-top">
+      <div class="cover-subtitle">Приглашаем<br>на нашу свадьбу!</div>
+      <div class="cover-names">
+        <span>Кирилл</span>
+        <span class="cover-amp">и</span>
+        <span>Ира</span>
+      </div>
     </div>
-    <div class="cover-date">15 июля 2027 · 10:45</div>
-    <button id="open-btn" class="cover-btn">
-      Открыть
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
-    </button>
+    <div class="cover-bottom">
+      <div class="cover-date">15 июля 2027 · 10:45</div>
+      <button id="open-btn" class="cover-btn">
+        Открыть
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+    </div>
   </div>
 </div>
+
+<!-- КНОПКА ВОЗВРАТА К ОБЛОЖКЕ (ПОЯВЛЯЕТСЯ ПОСЛЕ ОТКРЫТИЯ) -->
+<button id="back-btn" class="back-btn" aria-label="Свернуть">
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 15l-6-6-6 6"/>
+  </svg>
+</button>
 
 <div class="bg-wrapper" aria-hidden="true">
 <div class="bg-blur"></div><div class="bg-main"></div><div class="bg-overlay"></div>
@@ -414,20 +477,33 @@ body{padding:20px 32px}
 </div>
 
 <script>
-// Скрипт открытия обложки на мобильных
+// Скрипт открытия/закрытия обложки на мобильных
 document.addEventListener('DOMContentLoaded', () => {
     const isMobile = window.innerWidth <= 768;
     const cover = document.getElementById('cover');
     const openBtn = document.getElementById('open-btn');
+    const backBtn = document.getElementById('back-btn');
     
     if (isMobile && cover) {
         document.body.classList.add('locked');
+        
         openBtn.addEventListener('click', () => {
             cover.style.opacity = '0';
             document.body.classList.remove('locked');
             setTimeout(() => {
                 cover.style.display = 'none';
-            }, 800); // 800ms совпадает с transition
+                backBtn.style.display = 'flex'; // Показываем кнопку свернуть
+            }, 800);
+        });
+
+        backBtn.addEventListener('click', () => {
+            window.scrollTo(0, 0);
+            cover.style.display = 'flex';
+            setTimeout(() => {
+                cover.style.opacity = '1';
+            }, 10);
+            document.body.classList.add('locked');
+            backBtn.style.display = 'none'; // Скрываем кнопку
         });
     }
 });
@@ -466,7 +542,7 @@ updateCountdown();
 (function () {
 const btn = document.getElementById('music-btn');
 const icon = document.getElementById('music-icon');
-const audio = new Audio('snowsong.mp3?v=3');
+const audio = new Audio('snowsong.mp3'); // Убрал кэш-бастер, чтобы не мешал
 audio.loop = true; audio.volume = 0.7;
 let playing = false;
 const PLAY_PATH = 'M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z';
@@ -475,7 +551,7 @@ btn.addEventListener('click', () => {
 if (playing) {
 audio.pause(); icon.innerHTML = `<path d="${PLAY_PATH}"/>`; btn.classList.remove('playing');
 } else {
-audio.play().then(() => { icon.innerHTML = `<path d="${PAUSE_PATH}"/>`; btn.classList.add('playing'); }).catch(err => console.error(err));
+audio.play().then(() => { icon.innerHTML = `<path d="${PAUSE_PATH}"/>`; btn.classList.add('playing'); }).catch(err => console.error("Ошибка воспроизведения:", err));
 }
 playing = !playing;
 });
