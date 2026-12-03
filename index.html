@@ -16,7 +16,6 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Great Vibes (замена Snell Roundhand), Lora, Montserrat, Playfair Display -->
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{--maroon:#6b1c23;--bg-card:#fdfbf7;--text-main:#332b2b}
@@ -26,7 +25,7 @@ body{font-family:'Montserrat',sans-serif;color:var(--text-main);line-height:1.6;
 /* БЛОКИРОВКА СКРОЛЛА */
 body.locked { overflow: hidden; }
 
-/* ОБЛОЖКА (ОБЩАЯ ДЛЯ ПК И МОБИЛЬНЫХ) */
+/* ОБЛОЖКА (ПК и мобильные) */
 .cover {
   position: fixed;
   inset: 0;
@@ -46,7 +45,6 @@ body.locked { overflow: hidden; }
   filter: blur(15px) brightness(0.4);
   z-index: 1;
 }
-/* Сдвиг фокуса вверх, чтобы обрезать пустой низ */
 .cover-img {
   position: absolute;
   inset: 0;
@@ -63,10 +61,9 @@ body.locked { overflow: hidden; }
   position: relative;
   z-index: 4;
   width: 100%;
-  max-width: 800px;
+  max-width: 1000px;
   height: 100%;
 }
-/* Верхний блок (текст) */
 .cover-top {
   position: absolute;
   top: 12%;
@@ -77,7 +74,7 @@ body.locked { overflow: hidden; }
 }
 .cover-subtitle {
   font-family: 'Montserrat', sans-serif;
-  font-size: 11px; /* Увеличено на 1 */
+  font-size: 11px;
   letter-spacing: 2px;
   line-height: 1.6;
   margin-bottom: 20px;
@@ -86,7 +83,7 @@ body.locked { overflow: hidden; }
 }
 .cover-names {
   font-family: 'Snell Roundhand', 'Great Vibes', cursive;
-  font-size: 78px; /* Уменьшено на 2 */
+  font-size: 78px;
   line-height: 0.85;
   color: #fff;
   font-weight: 400;
@@ -102,7 +99,6 @@ body.locked { overflow: hidden; }
   font-style: normal;
   font-weight: 400;
 }
-/* Нижний блок (дата и кнопка) — ровно на 6/10 от верха */
 .cover-bottom {
   position: absolute;
   top: 60%;
@@ -140,6 +136,36 @@ body.locked { overflow: hidden; }
   0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
   40% { transform: translateY(-8px); }
   60% { transform: translateY(-4px); }
+}
+
+/* НАСТРОЙКИ ДЛЯ МОБИЛЬНЫХ (ОТДАЛЯЕМ И ОБРЕЗАЕМ) */
+@media (max-width: 768px) {
+  .cover-img {
+    background-size: contain;
+    background-position: center top;
+    /* Обрезаем нижние 20% фото */
+    clip-path: inset(0 0 20% 0);
+  }
+}
+
+/* НАСТРОЙКИ ДЛЯ ПК (ПОДНИМАЕМ И УВЕЛИЧИВАЕМ) */
+@media (min-width: 769px) {
+  .cover-img {
+    background-position: center 15%; /* Поднимаем фото выше */
+  }
+  /* Увеличиваем все надписи на превью в 2 раза */
+  .cover-subtitle { font-size: 22px; margin-bottom: 30px; }
+  .cover-names { font-size: 150px; }
+  .cover-amp { font-size: 90px; margin: 15px 0; }
+  .cover-date { font-size: 40px; margin-bottom: 40px; }
+  .cover-btn { font-size: 22px; }
+  .cover-btn svg { width: 36px; height: 36px; }
+  
+  /* Убираем перенос строки в ориентировочном времени на ПК */
+  .tbd-note br { display: none; }
+  
+  /* Увеличиваем названия локаций на ПК */
+  .venue-title { font-size: 24px !important; }
 }
 
 /* Скрываем верхний блок карточки, так как обложка его заменяет */
@@ -256,6 +282,22 @@ h1,h2,h3{font-family:'Playfair Display',serif;color:var(--maroon);font-weight:60
   letter-spacing:normal;
 }
 
+/* ПРИВЕТСТВИЕ */
+#greeting-text {
+    font-size: 20px;
+    font-weight: 400;
+    margin-bottom: 15px;
+}
+.greeting-large {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--maroon);
+    text-transform: uppercase;
+    display: inline-block;
+    margin-top: 10px;
+    line-height: 1.2;
+}
+
 /* КАЛЕНДАРЬ */
 .calendar{background:#fff;border:1px solid #eee;border-radius:15px;padding:20px;max-width:300px;margin:20px auto;box-shadow:0 10px 20px rgba(0,0,0,0.03)}
 .calendar h3{font-size:24px;margin-bottom:10px}
@@ -323,7 +365,7 @@ body{padding:20px 32px}
 .divider-heart{width:76px;height:60px;font-size:10px}
 .divider-heart .amp-classic{font-size:13px;}
 
-/* Уменьшаем заголовки локаций на мобильных, чтобы Дворец влез в строку */
+/* Уменьшаем заголовки локаций на мобильных */
 h3.venue-title { font-size: 16px !important; }
 }
 </style>
@@ -381,7 +423,7 @@ h3.venue-title { font-size: 16px !important; }
 </div>
 
 <div class="section">
-<p id="greeting-text">Дорогие гости, мы решили пожениться!</p>
+<p id="greeting-text">Дорогие гости,<br><span class="greeting-large">МЫ РЕШИЛИ ПОЖЕНИТЬСЯ!</span></p>
 <p style="margin-bottom:20px">Приглашаем тебя разделить с нами это радостное событие :)</p>
 <h2>С любовью, Кирилл <span class="amp-small">и</span> Ира</h2>
 <div class="calendar">
@@ -479,7 +521,7 @@ h3.venue-title { font-size: 16px !important; }
 </div>
 
 <script>
-// Обложка (открытие/закрытие)
+// Обложка
 document.addEventListener('DOMContentLoaded', () => {
     const cover = document.getElementById('cover');
     const openBtn = document.getElementById('open-btn');
@@ -539,7 +581,7 @@ updateCountdown();
 (function () {
 const btn = document.getElementById('music-btn');
 const icon = document.getElementById('music-icon');
-const audio = new Audio('snowsong.mp3'); // Правильное название файла
+const audio = new Audio('snowsong.mp3');
 audio.loop = true; audio.volume = 0.7;
 let playing = false;
 const PLAY_PATH = 'M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z';
@@ -554,28 +596,30 @@ playing = !playing;
 });
 })();
 
-// Обработка имени и падежа гостя
+// Имена и склонения
 (function () {
 const params = new URLSearchParams(window.location.search);
 const guestName = params.get('name');
-const gender = params.get('g'); // 'm' для мужского, 'f' для женского
+const gender = params.get('g');
 
 const greetingEl = document.getElementById('greeting-text');
 
 if (!guestName) {
-    greetingEl.innerText = "Дорогие гости, мы решили пожениться!";
+    greetingEl.innerHTML = `Дорогие гости,<br><span class="greeting-large">МЫ РЕШИЛИ ПОЖЕНИТЬСЯ!</span>`;
     return;
 }
 
-const safeName = String(guestName).slice(0, 40).replace(/[<>&"']/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]));
+// Заменяем подчеркивания на пробелы и экранируем спецсимволы
+let safeName = String(guestName).slice(0, 40).replace(/_/g, ' ').replace(/[<>&"']/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]));
 
+let prefix = "Дорогой(ая)";
 if (gender === 'm') {
-    greetingEl.innerHTML = `<b>Дорогой ${safeName}</b>, мы решили пожениться!`;
+    prefix = "Дорогие";
 } else if (gender === 'f') {
-    greetingEl.innerHTML = `<b>Дорогая ${safeName}</b>, мы решили пожениться!`;
-} else {
-    greetingEl.innerHTML = `<b>Дорогой(ая) ${safeName}</b>, мы решили пожениться!`;
+    prefix = "Дорогая";
 }
+
+greetingEl.innerHTML = `${prefix} ${safeName},<br><span class="greeting-large">МЫ РЕШИЛИ ПОЖЕНИТЬСЯ!</span>`;
 })();
 
 // Отправка формы
