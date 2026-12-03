@@ -4,6 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Кирилл и Ира — 15 июля 2027</title>
+
+<!-- Превью для мессенджеров. ВАЖНО: og:image должен быть абсолютным URL. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Кирилл и Ира — 15 июля 2027">
+<meta property="og:description" content="Приглашаем на нашу свадьбу! 15 июля 2027">
+<meta property="og:image" content="https://ВАШ-САЙТ.ru/IMG_0484.jpg">
+<meta property="og:url" content="https://ВАШ-САЙТ.ru/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#6b1c23">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
@@ -25,18 +35,58 @@ h1,h2,h3{font-family:'Playfair Display',serif;color:var(--maroon);font-weight:60
 .section{padding:30px 30px 50px;text-align:center;border-bottom:1px solid rgba(107,28,35,0.1)}
 .section:last-child{border-bottom:none}
 .divider{display:flex;align-items:center;justify-content:center;margin:30px 0;color:var(--maroon);font-family:'Playfair Display',serif;font-size:16px;letter-spacing:2px}
-.divider::before,.divider::after{content:"";height:1px;width:60px;background-color:rgba(107,28,35,0.3);margin:0 15px}
+.divider::before,.divider::after{content:"";height:3px;width:60px;background-color:rgba(107,28,35,0.3);margin:0 15px}
+
+/* СЕРДЕЧКО ВОКРУГ "К и И" */
+.divider-heart{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:100px;
+  height:80px;
+  padding-bottom:12px;
+  font-family:'Playfair Display',serif;
+  font-size:15px;
+  letter-spacing:2px;
+  color:var(--maroon);
+  z-index:0;
+}
+.divider-heart::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z' fill='none' stroke='%236b1c23' stroke-width='1.2'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  z-index:-1;
+}
 
 /* БУКВЫ "И" */
 .amp-small{font-family:inherit;font-style:normal;font-size:1em;color:inherit;margin:0 0.2em}
-.hero h1{font-size:54px;line-height:1.1;margin-bottom:10px}
-.hero h1 .amp{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:60px;display:inline-block;vertical-align:middle;margin:5px 0;line-height:1;color:var(--maroon)}
-.name-k{display:inline-block;transform:translateX(-85px);}
-.name-i{display:inline-block;transform:translateX(35px);}
 
 /* ТИТУЛЬНАЯ */
 .hero{padding:60px 20px 10px;text-align:center}
 .hero-subtitle{font-family:'Playfair Display',serif;font-size:20px;font-style:italic;letter-spacing:1px;margin-bottom:25px;color:var(--maroon);line-height:1.4}
+
+/* ЛЕСЕНКА В ЗАГОЛОВКЕ */
+.hero-title{display:flex;flex-direction:column;align-items:center;margin-bottom:10px}
+.hero-title .name{
+  display:block;
+  font-size:clamp(38px,10vw,54px);
+  line-height:1.1;
+  color:var(--maroon);
+}
+.hero-title .name:first-child{align-self:flex-start;margin-left:6%}
+.hero-title .name:last-child{align-self:flex-end;margin-right:6%}
+.hero-title .amp{
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  font-weight:400;
+  font-size:clamp(22px,5.5vw,30px);
+  line-height:1;
+  margin:4px 0;
+  color:var(--maroon);
+}
+
 .hero-img{width:100%;max-width:300px;height:280px;object-fit:cover;object-position:center bottom;border-radius:20px;margin:20px auto 0;display:block;box-shadow:0 10px 20px rgba(0,0,0,0.1)}
 .hero-date{font-family:'Playfair Display',serif;font-size:32px;font-style:italic;color:var(--maroon);margin-top:20px;margin-bottom:5px;letter-spacing:0.5px}
 
@@ -46,6 +96,7 @@ h1,h2,h3{font-family:'Playfair Display',serif;color:var(--maroon);font-weight:60
 .calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;font-size:14px}
 .calendar-grid span{color:#999;font-size:12px;margin-bottom:5px}
 .calendar-grid div{padding:5px;border-radius:50%;display:flex;justify-content:center;align-items:center;position:relative}
+.calendar-grid .muted{color:#c9c2bc}
 .calendar-grid .active{color:white;font-weight:bold;z-index:1}
 .calendar-grid .active::before{content:"♥";color:var(--maroon);font-size:52px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:-1;line-height:1}
 
@@ -53,12 +104,14 @@ h1,h2,h3{font-family:'Playfair Display',serif;color:var(--maroon);font-weight:60
 .timeline-item{margin-bottom:40px;text-align:center}
 .timeline-time{font-family:'Playfair Display',serif;font-size:56px;font-weight:700;color:var(--maroon);margin-bottom:5px;line-height:1}
 .timeline-time.tbd{font-family:'Playfair Display',serif;font-size:48px;font-weight:600;color:var(--maroon);line-height:1.1;letter-spacing:0;margin-bottom:10px}
+.tbd-note{display:block;font-family:'Montserrat',sans-serif;font-style:italic;font-weight:400;font-size:15px;color:#777;margin-top:8px;letter-spacing:0}
 .timeline-title{font-weight:400;font-size:18px;margin-bottom:5px}
 .timeline-location{font-size:14px;color:#777}
 .timeline-item:not(:last-child)::after{content:"";display:block;width:3px;height:40px;background-color:rgba(107,28,35,0.4);margin:20px auto 0}
 
 /* ФОТО / КНОПКИ */
 .circle-img{width:200px;height:200px;border-radius:50%;object-fit:cover;margin:20px auto;display:block;box-shadow:0 10px 20px rgba(0,0,0,0.1)}
+.dress-img{width:100%;max-width:300px;border-radius:20px;margin:0 auto;display:block;box-shadow:0 10px 20px rgba(0,0,0,0.1)}
 .btn{display:inline-block;background-color:var(--maroon);color:white;padding:15px 30px;border-radius:30px;text-decoration:none;font-size:14px;letter-spacing:1px;border:none;cursor:pointer;transition:0.3s;margin-top:10px}
 .btn:hover{background-color:#4a1116}
 
@@ -88,15 +141,19 @@ textarea.form-control{resize:vertical;min-height:80px}
 @keyframes music-pulse{0%,100%{box-shadow:0 6px 20px rgba(107,28,35,0.4)}50%{box-shadow:0 6px 30px rgba(107,28,35,0.8)}}
 
 @media (max-width:768px){
-.hero h1{font-size:44px}
-.name-k{transform:translateX(-35px)}
-.name-i{transform:translateX(15px)}
 .hero-date{font-size:26px}
 .section{padding:30px 15px}
 .timeline-time{font-size:48px}
 .timeline-time.tbd{font-size:40px}
 .music-btn{top:16px;right:16px;width:48px;height:48px}
 .calendar-grid .active::before{font-size:40px}
+
+/* Фото — шире на мобилке, без обрезки лиц */
+.hero-img{max-width:100%;height:auto}
+.dress-img{max-width:100%}
+
+/* Сердечко чуть компактнее */
+.divider-heart{width:86px;height:68px;font-size:14px}
 }
 </style>
 </head>
@@ -112,13 +169,13 @@ textarea.form-control{resize:vertical;min-height:80px}
 <div class="card">
 <div class="hero">
 <p class="hero-subtitle" id="guest-greeting">Приглашаем<br>на нашу свадьбу!</p>
-<h1>
-<span class="name-k">Кирилл</span><br>
-<span class="amp">и</span><br>
-<span class="name-i">Ира</span>
+<h1 class="hero-title">
+<span class="name">Кирилл</span>
+<span class="amp">и</span>
+<span class="name">Ира</span>
 </h1>
 <img src="IMG_0484.jpg" alt="Наше фото" class="hero-img">
-<p class="hero-date">15 июля 2027 · 10:40</p>
+<p class="hero-date">15 июля 2027, четверг · 10:40</p>
 </div>
 
 <div class="section">
@@ -129,13 +186,13 @@ textarea.form-control{resize:vertical;min-height:80px}
 <h3>Июль 2027</h3>
 <div class="calendar-grid">
 <span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span>
-<div>28</div><div>29</div><div>30</div><div>1</div><div>2</div><div>3</div><div>4</div>
+<div class="muted">28</div><div class="muted">29</div><div class="muted">30</div><div>1</div><div>2</div><div>3</div><div>4</div>
 <div>5</div><div>6</div><div>7</div><div>8</div><div>9</div><div>10</div><div>11</div>
 <div>12</div><div>13</div><div>14</div><div class="active">15</div><div>16</div><div>17</div><div>18</div>
 <div>19</div><div>20</div><div>21</div><div>22</div><div>23</div><div>24</div><div>25</div>
 </div>
 </div>
-<div class="divider">К <span class="amp-small">и</span> И</div>
+<div class="divider"><span class="divider-heart">К <span class="amp-small">и</span> И</span></div>
 </div>
 
 <div class="section">
@@ -151,11 +208,11 @@ textarea.form-control{resize:vertical;min-height:80px}
 <div class="timeline-location">Санкт-Петербург, ул. Фурштатская, д.52</div>
 </div>
 <div class="timeline-item">
-<div class="timeline-time tbd">Время уточняется</div>
+<div class="timeline-time tbd">Время уточняется<br><span class="tbd-note">(ориентировочно начало в 13:00–16:00)</span></div>
 <div class="timeline-title">Банкет</div>
 <div class="timeline-location">наб. Обводного канала 199</div>
 </div>
-<div class="divider">К <span class="amp-small">и</span> И</div>
+<div class="divider"><span class="divider-heart">К <span class="amp-small">и</span> И</span></div>
 </div>
 
 <div class="section">
@@ -175,8 +232,8 @@ textarea.form-control{resize:vertical;min-height:80px}
 <div class="section">
 <h2 style="font-size:40px;margin-bottom:10px">Дресс-код</h2>
 <p style="font-size:14px;margin-bottom:20px">Праздничный! Без ограничений по цветовой гамме</p>
-<img src="kiss.jpg" alt="Наше фото" style="width:100%;max-width:300px;border-radius:20px;margin:0 auto;display:block;box-shadow:0 10px 20px rgba(0,0,0,0.1)">
-<div class="divider">К <span class="amp-small">и</span> И</div>
+<img src="kiss.jpg" alt="Наше фото" class="dress-img">
+<div class="divider"><span class="divider-heart">К <span class="amp-small">и</span> И</span></div>
 </div>
 
 <div class="section">
@@ -208,10 +265,10 @@ textarea.form-control{resize:vertical;min-height:80px}
 <h2 style="font-size:36px;margin-bottom:10px">До встречи!</h2>
 <p style="font-size:16px">Свадьба через:</p>
 <div class="countdown" id="countdown">
-<div class="countdown-block"><div class="countdown-num" id="days">0</div><div class="countdown-label">дней</div></div>
-<div class="countdown-block"><div class="countdown-num" id="hours">0</div><div class="countdown-label">часов</div></div>
-<div class="countdown-block"><div class="countdown-num" id="minutes">0</div><div class="countdown-label">минут</div></div>
-<div class="countdown-block"><div class="countdown-num" id="seconds">0</div><div class="countdown-label">секунд</div></div>
+<div class="countdown-block"><div class="countdown-num" id="days">0</div><div class="countdown-label" id="days-label">дней</div></div>
+<div class="countdown-block"><div class="countdown-num" id="hours">0</div><div class="countdown-label" id="hours-label">часов</div></div>
+<div class="countdown-block"><div class="countdown-num" id="minutes">0</div><div class="countdown-label" id="minutes-label">минут</div></div>
+<div class="countdown-block"><div class="countdown-num" id="seconds">0</div><div class="countdown-label" id="seconds-label">секунд</div></div>
 </div>
 <p style="margin-top:30px;font-family:'Playfair Display',serif;font-size:24px;color:var(--maroon)">Ждём вас!</p>
 </div>
@@ -257,39 +314,41 @@ const safe = String(guestName).slice(0, 40).replace(/[<>&"']/g, c => ({'<':'&lt;
 document.getElementById('guest-greeting').innerHTML = `${safe},<br>приглашаем<br>на нашу свадьбу!`;
 })();
 
-         // --- ОТПРАВКА АНКЕТЫ ---
-        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw3wOoKNqeIXPfomd4wzKBOcJ4Y-BrOpb1KzMoIHzOVyvrRRQwZId_C77T_cYwBNjJn/exec"; 
+// --- ОТПРАВКА АНКЕТЫ ---
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw3wOoKNqeIXPfomd4wzKBOcJ4Y-BrOpb1KzMoIHzOVyvrRRQwZId_C77T_cYwBNjJn/exec";
 
-        document.getElementById('rsvp-form').addEventListener('submit', function(e) {
-            e.preventDefault(); 
-            const submitBtn = document.getElementById('submit-btn');
-            submitBtn.innerText = "ОТПРАВКА..."; 
-            submitBtn.disabled = true;
+document.getElementById('rsvp-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const submitBtn = document.getElementById('submit-btn');
+    submitBtn.innerText = "ОТПРАВКА...";
+    submitBtn.disabled = true;
 
-            // Создаем скрытый iframe для отправки без блокировок браузера
-            let iframe = document.getElementById('hidden_iframe');
-            if (!iframe) {
-                iframe = document.createElement('iframe');
-                iframe.name = 'hidden_iframe';
-                iframe.id = 'hidden_iframe';
-                iframe.style.display = 'none';
-                document.body.appendChild(iframe);
-            }
+    let iframe = document.getElementById('hidden_iframe');
+    if (!iframe) {
+        iframe = document.createElement('iframe');
+        iframe.name = 'hidden_iframe';
+        iframe.id = 'hidden_iframe';
+        iframe.style.display = 'none';
+        document.body.appendChild(iframe);
+    }
 
-            // Меняем метод отправки формы и её цель на этот iframe
-            this.action = SCRIPT_URL;
-            this.method = 'POST';
-            this.target = 'hidden_iframe';
-            
-            // Отправляем
-            this.submit();
+    this.action = SCRIPT_URL;
+    this.method = 'POST';
+    this.target = 'hidden_iframe';
 
-            // Сразу показываем сообщение об успехе
-            setTimeout(() => {
-                document.getElementById('rsvp-form').style.display = 'none';
-                document.getElementById('form-success').style.display = 'block';
-            }, 500);
-        });
+    this.submit();
+
+    setTimeout(() => {
+        const nameVal = document.getElementById('name').value.trim();
+        const firstName = nameVal.split(/\s+/)[0];
+        const success = document.getElementById('form-success');
+        if (firstName) {
+            success.textContent = `Спасибо, ${firstName}! Ваша анкета отправлена. Ждём вас!`;
+        }
+        document.getElementById('rsvp-form').style.display = 'none';
+        success.style.display = 'block';
+    }, 500);
+});
 </script>
 </body>
 </html>
