@@ -9,7 +9,6 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Кирилл и Ира — 15 июля 2027">
 <meta property="og:description" content="Приглашаем на нашу свадьбу! 15 июля 2027">
-<!-- ВАЖНО: см. объяснение ниже про кэш и версию v=2 -->
 <meta property="og:image" content="https://chefirka.github.io/wedding/prev.jpg?v=2">
 <meta property="og:url" content="https://chefirka.github.io/wedding/">
 <meta name="twitter:card" content="summary_large_image">
@@ -17,12 +16,107 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Подключили шрифт Lora -->
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<!-- Добавили Great Vibes для мобильной обложки и Lora для даты -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{--maroon:#6b1c23;--bg-card:#fdfbf7;--text-main:#332b2b}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Montserrat',sans-serif;color:var(--text-main);line-height:1.6;background-color:#f7f3ee;padding:40px 20px}
+
+/* БЛОКИРОВКА СКРОЛЛА, ПОКА ОТКРЫТА ОБЛОЖКА */
+body.locked { overflow: hidden; }
+
+/* ОБЛОЖКА ДЛЯ МОБИЛЬНЫХ (по умолчанию скрыта) */
+.cover { display: none; }
+@media (max-width: 768px) {
+  .cover {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: url('IMG_0670.jpg') center 15% / cover no-repeat;
+    color: #fff;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: opacity 0.8s ease;
+  }
+  .cover-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+  }
+  .cover-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    width: 100%;
+  }
+  .cover-subtitle {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    color: #f0f0f0;
+    text-transform: uppercase;
+  }
+  .cover-names {
+    font-family: 'Snell Roundhand', 'Great Vibes', cursive;
+    font-size: 76px;
+    line-height: 0.9;
+    color: #fff;
+    font-weight: 400;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 25px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  }
+  .cover-amp {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    margin: 8px 0;
+    font-style: italic;
+    font-weight: 400;
+  }
+  .cover-date {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 20px;
+    margin-bottom: 50px;
+  }
+  .cover-btn {
+    background: none;
+    border: none;
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-transform: uppercase;
+  }
+  .cover-btn svg {
+    width: 18px;
+    height: 18px;
+    animation: bounce 2s infinite;
+  }
+  @keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-8px); }
+    60% { transform: translateY(-4px); }
+  }
+  
+  /* Скрываем старый заголовок на мобилке, чтобы не было дубля */
+  .hero { display: none; }
+}
 
 /* ФОН */
 .bg-wrapper{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:-1;overflow:hidden;background:#2a2020}
@@ -83,23 +177,16 @@ h1,h2,h3{font-family:'Playfair Display',serif;color:var(--maroon);font-weight:60
   color:var(--text-main);
   line-height:1.5;
 }
-
-/* ЗАГОЛОВОК ПО ЦЕНТРУ ШРИФТОМ LORA */
-.hero-title{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  margin-bottom:10px;
-}
+.hero-title{display:flex;flex-direction:column;align-items:center;margin-bottom:10px}
 .hero-title .name{
   display:block;
-  font-family:'Lora',serif; /* Применили Lora */
+  font-family:'Lora',serif;
   font-size:clamp(38px,10vw,54px);
   line-height:1.1;
   color:var(--maroon);
 }
 .hero-title .amp{
-  font-family:'Lora',serif; /* Применили Lora */
+  font-family:'Lora',serif;
   font-style:italic;
   font-weight:400;
   font-size:clamp(28px,7vw,38px);
@@ -107,12 +194,10 @@ h1,h2,h3{font-family:'Playfair Display',serif;color:var(--maroon);font-weight:60
   margin:4px 0;
   color:var(--maroon);
 }
-
 .hero-img{width:100%;max-width:300px;height:280px;object-fit:cover;object-position:center bottom;border-radius:20px;margin:20px auto 0;display:block;box-shadow:0 10px 20px rgba(0,0,0,0.1)}
 
-/* ДАТА ШРИФТОМ LORA */
 .hero-date{
-  font-family:'Lora',serif; /* Применили Lora */
+  font-family:'Lora',serif;
   font-size:32px;
   font-style:normal;
   font-weight:600;
@@ -174,7 +259,6 @@ textarea.form-control{resize:vertical;min-height:80px}
 @keyframes music-pulse{0%,100%{box-shadow:0 6px 20px rgba(107,28,35,0.4)}50%{box-shadow:0 6px 30px rgba(107,28,35,0.8)}}
 
 @media (max-width:768px){
-/* Увеличиваем отступы по бокам. Теперь карточка будет еще уже, а фон шире */
 body{padding:20px 32px}
 .hero-date{font-size:24px}
 .section{padding:30px 15px}
@@ -192,6 +276,25 @@ body{padding:20px 32px}
 </style>
 </head>
 <body>
+
+<!-- МОБИЛЬНАЯ ОБЛОЖКА -->
+<div id="cover" class="cover">
+  <div class="cover-overlay"></div>
+  <div class="cover-content">
+    <div class="cover-subtitle">Приглашаем<br>на нашу свадьбу!</div>
+    <div class="cover-names">
+      <span>Кирилл</span>
+      <span class="cover-amp">&amp;</span>
+      <span>Ира</span>
+    </div>
+    <div class="cover-date">15 июля 2027 · 10:45</div>
+    <button id="open-btn" class="cover-btn">
+      Открыть
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+  </div>
+</div>
+
 <div class="bg-wrapper" aria-hidden="true">
 <div class="bg-blur"></div><div class="bg-main"></div><div class="bg-overlay"></div>
 </div>
@@ -311,15 +414,32 @@ body{padding:20px 32px}
 </div>
 
 <script>
-const weddingDate = new Date('2027-07-15T10:40:00').getTime();
+// Скрипт открытия обложки на мобильных
+document.addEventListener('DOMContentLoaded', () => {
+    const isMobile = window.innerWidth <= 768;
+    const cover = document.getElementById('cover');
+    const openBtn = document.getElementById('open-btn');
+    
+    if (isMobile && cover) {
+        document.body.classList.add('locked');
+        openBtn.addEventListener('click', () => {
+            cover.style.opacity = '0';
+            document.body.classList.remove('locked');
+            setTimeout(() => {
+                cover.style.display = 'none';
+            }, 800); // 800ms совпадает с transition
+        });
+    }
+});
 
+// Таймер
+const weddingDate = new Date('2027-07-15T10:40:00').getTime();
 function plural(n, one, few, many) {
   const m10 = n % 10, m100 = n % 100;
   if (m10 === 1 && m100 !== 11) return one;
   if (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20)) return few;
   return many;
 }
-
 function updateCountdown() {
   const now = new Date().getTime();
   const distance = weddingDate - now;
@@ -342,6 +462,7 @@ function updateCountdown() {
 setInterval(updateCountdown, 1000);
 updateCountdown();
 
+// Музыка
 (function () {
 const btn = document.getElementById('music-btn');
 const icon = document.getElementById('music-icon');
@@ -360,6 +481,7 @@ playing = !playing;
 });
 })();
 
+// Имя гостя
 (function () {
 const params = new URLSearchParams(window.location.search);
 const guestName = params.get('name');
@@ -368,15 +490,13 @@ const safe = String(guestName).slice(0, 40).replace(/[<>&"']/g, c => ({'<':'&lt;
 document.getElementById('guest-greeting').innerHTML = `${safe},<br>приглашаем<br>на нашу свадьбу!`;
 })();
 
-// --- ОТПРАВКА АНКЕТЫ ---
+// Отправка формы
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw3wOoKNqeIXPfomd4wzKBOcJ4Y-BrOpb1KzMoIHzOVyvrRRQwZId_C77T_cYwBNjJn/exec";
-
 document.getElementById('rsvp-form').addEventListener('submit', function(e) {
     e.preventDefault();
     const submitBtn = document.getElementById('submit-btn');
     submitBtn.innerText = "ОТПРАВКА...";
     submitBtn.disabled = true;
-
     let iframe = document.getElementById('hidden_iframe');
     if (!iframe) {
         iframe = document.createElement('iframe');
@@ -385,13 +505,10 @@ document.getElementById('rsvp-form').addEventListener('submit', function(e) {
         iframe.style.display = 'none';
         document.body.appendChild(iframe);
     }
-
     this.action = SCRIPT_URL;
     this.method = 'POST';
     this.target = 'hidden_iframe';
-
     this.submit();
-
     setTimeout(() => {
         const nameVal = document.getElementById('name').value.trim();
         const firstName = nameVal.split(/\s+/)[0];
