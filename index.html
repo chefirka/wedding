@@ -26,7 +26,7 @@
             padding: 40px 20px;
         }
 
-        /* ===== ФОН (ПК: отдалено, Мобильные: больше места для лиц) ===== */
+        /* ===== ФОН (Исправлен для ПК и мобильных) ===== */
         .bg-wrapper {
             position: fixed; inset: 0; z-index: -1; overflow: hidden;
             background: #2a2020;
@@ -36,26 +36,21 @@
             position: absolute; inset: 0;
             background-image: url('IMG_0670.jpg');
             background-repeat: no-repeat;
+            /* cover гарантирует, что не будет черных полос по краям */
+            background-size: cover; 
             background-position: center 25%;
         }
-        
-        /* На компьютере отдаляем фото на 12% (110-115%), чтобы было видно больше пространства */
-        .bg-main { background-size: auto 112%; }
         
         .bg-blur {
             filter: blur(30px) brightness(0.6);
             transform: scale(1.15);
             opacity: 0;
             transition: opacity 0.4s ease;
-            background-size: cover;
         }
 
         @media (max-width: 768px) {
-            /* На телефоне: за счет большого scale и auto-высоты лица смещаются к центру и не обрезаются */
-            .bg-main { 
-                background-size: auto 100%; 
-                background-position: center center; 
-            }
+            /* На мобильных смещаем фокус так, чтобы точно были видны лица */
+            .bg-main { background-position: center 15%; }
             .bg-blur { opacity: 1; }
         }
 
@@ -77,13 +72,13 @@
             text-align: center;
         }
 
-        /* ===== АМПЕРСАНД-СЕРДЦЕ (Плавный каллиграфический SVG) ===== */
+        /* ===== АМПЕРСАНД-СЕРДЦЕ (Гладкий SVG) ===== */
         .amp-heart {
             display: inline-block;
             vertical-align: middle;
             width: 1.1em;  
             height: 1.1em;
-            margin: 0 0.1em;
+            margin: 0 0.15em;
             fill: none;
             stroke: var(--maroon);
             stroke-linecap: round;
@@ -111,7 +106,7 @@
             margin: 0 15px;
         }
 
-        /* ===== ТИТУЛЬНАЯ (Имена уменьшены на 1 размер: 72px -> 64px) ===== */
+        /* ===== ТИТУЛЬНАЯ ===== */
         .hero { padding: 60px 20px 20px 20px; text-align: center; }
         .hero-subtitle {
             font-size: 12px;
@@ -120,7 +115,7 @@
             margin-bottom: 20px;
             color: #777;
         }
-        .hero h1 { font-size: 64px; line-height: 1.1; margin-bottom: 10px; } /* Было 72px */
+        .hero h1 { font-size: 64px; line-height: 1.1; margin-bottom: 10px; }
         .hero-date {
             font-family: 'Playfair Display', serif;
             font-size: 24px;
@@ -129,7 +124,7 @@
             margin-top: 20px;
         }
 
-        /* ===== КАЛЕНДАРЬ (Сердечко увеличено до 52px) ===== */
+        /* ===== КАЛЕНДАРЬ ===== */
         .calendar {
             background: #fff;
             border: 1px solid #eee;
@@ -157,7 +152,7 @@
         .calendar-grid .active::before {
             content: "♥";
             color: var(--maroon);
-            font-size: 52px; /* Было 49px — увеличено на 3px */
+            font-size: 52px;
             position: absolute;
             top: 50%; left: 50%;
             transform: translate(-50%, -50%);
@@ -270,7 +265,7 @@
 
         /* ===== МОБИЛЬНАЯ ===== */
         @media (max-width: 768px) {
-            .hero h1 { font-size: 48px; } /* Пропорционально уменьшен на телефоне */
+            .hero h1 { font-size: 48px; }
             .section { padding: 30px 15px; }
             .timeline-time { font-size: 48px; }
             .timeline-time.tbd { font-size: 40px; }
@@ -291,15 +286,14 @@
         </svg>
     </button>
 
-    <!-- Шаблон амперсанда вынесен в <defs>, чтобы не дублировать код -->
+    <!-- Шаблон амперсанда (улучшенная плавная геометрия) -->
     <svg style="display: none;">
         <defs>
             <g id="amp-symbol" fill="none" stroke="var(--maroon)" stroke-linecap="round" stroke-linejoin="round">
-                <!-- Внешний контур сердца -->
-                <path d="M 50,83 C 20,60 5,35 20,20 C 35,5 50,25 50,25 C 50,25 65,5 80,20 C 95,35 80,60 50,83 Z" stroke-width="2.5"/>
-                <!-- Внутренний амперсанд (плавный, без заломов) -->
-                <path d="M 50,30 C 42,30 35,38 42,46 C 50,55 58,38 50,30 Z" stroke-width="2.5" />
-                <path d="M 42,46 C 32,58 40,70 50,70 M 42,46 L 58,34 C 65,26 58,20 50,26" stroke-width="2.5" />
+                <!-- Контур сердца -->
+                <path d="M 50,85 C 20,65 5,40 20,20 C 35,5 50,25 50,25 C 50,25 65,5 80,20 C 95,40 80,65 50,85 Z" stroke-width="2.5"/>
+                <!-- Плавный амперсанд внутри -->
+                <path d="M 45,35 C 60,35 60,45 45,52 C 30,58 35,70 50,65 C 65,60 58,42 65,35 C 70,30 60,25 50,30" stroke-width="2.5" />
             </g>
         </defs>
     </svg>
@@ -420,13 +414,13 @@
         setInterval(updateCountdown, 1000);
         updateCountdown();
 
-        // --- Музыка (через new Audio, чтобы обойти блокировки GitHub Pages) ---
+        // --- Музыка (snowsong.mp3) ---
         (function () {
             const btn = document.getElementById('music-btn');
             const icon = document.getElementById('music-icon');
             
-            // Создаем объект Audio напрямую
-            const audio = new Audio('music.mp3');
+            // Добавляем ?v=1 в конец, чтобы браузер не брал старый файл из кэша
+            const audio = new Audio('snowsong.mp3?v=1');
             audio.loop = true;
             audio.volume = 0.7;
             
@@ -440,13 +434,13 @@
                     icon.innerHTML = `<path d="${PLAY_PATH}"/>`;
                     btn.classList.remove('playing');
                 } else {
-                    // Обработка ошибок на случай, если файл не найден
                     audio.play().then(() => {
                         icon.innerHTML = `<path d="${PAUSE_PATH}"/>`;
                         btn.classList.add('playing');
                     }).catch(err => {
                         console.error('Ошибка воспроизведения:', err);
-                        alert('Не удалось воспроизвести музыку. Возможно, файл music.mp3 не загружен или браузер блокирует воспроизведение.');
+                        // Если файл не найден или формат не поддерживается
+                        alert('Не удалось включить музыку. Убедитесь, что файл snowsong.mp3 загружен на GitHub.');
                     });
                 }
                 playing = !playing;
