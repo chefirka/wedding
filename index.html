@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Кирилл &amp; Ира — 15 июля 2027</title>
+    <title>Кирилл и Ира — 15 июля 2027</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- Подключаем Great Vibes для амперсанда -->
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <!-- Добавили Marck Script для красивой русской буквы "и" -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;600&family=Marck+Script&display=swap" rel="stylesheet">
 
     <style>
         :root {
@@ -27,28 +27,23 @@
             padding: 40px 20px;
         }
 
-        /* ===== ФОН (с затемнением) ===== */
+        /* ===== ФОН ===== */
         .bg-wrapper {
             position: fixed; inset: 0; z-index: -1; overflow: hidden;
             background: #2a2020;
         }
-        .bg-blur,
-        .bg-main {
+        .bg-blur, .bg-main {
             position: absolute; inset: 0;
             background-image: url('IMG_0670.jpg');
             background-repeat: no-repeat;
             background-size: cover; 
             background-position: center 25%;
         }
-        
-        /* Затемняющий слой для фона */
         .bg-overlay {
-            position: absolute;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.45); /* Прозрачность 45% — регулируйте по вкусу */
+            position: absolute; inset: 0;
+            background: rgba(0, 0, 0, 0.45);
             z-index: 1;
         }
-        
         .bg-blur {
             filter: blur(30px) brightness(0.6);
             transform: scale(1.15);
@@ -59,7 +54,7 @@
         @media (max-width: 768px) {
             .bg-main { background-position: center 15%; }
             .bg-blur { opacity: 1; }
-            .bg-overlay { background: rgba(0, 0, 0, 0.5); } /* На телефоне чуть темнее */
+            .bg-overlay { background: rgba(0, 0, 0, 0.5); }
         }
 
         /* ===== КАРТОЧКА ===== */
@@ -71,7 +66,7 @@
             box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
             overflow: hidden;
             position: relative;
-            z-index: 2; /* Карточка поверх затемнения */
+            z-index: 2;
         }
 
         h1, h2, h3 {
@@ -81,12 +76,12 @@
             text-align: center;
         }
 
-        /* ===== АМПЕРСАНД В СТИЛЕ GREAT VIBES ===== */
+        /* ===== БУКВА "И" В СТИЛЕ MARCK SCRIPT ===== */
         .amp {
-            font-family: 'Great Vibes', cursive;
+            font-family: 'Marck Script', cursive;
             font-weight: 400;
             display: inline-block;
-            font-size: 1.3em; /* Чуть крупнее, чтобы каллиграфия читалась */
+            font-size: 1.4em;
             line-height: 1;
             vertical-align: middle;
             color: var(--maroon);
@@ -94,7 +89,7 @@
         }
 
         .section {
-            padding: 50px 30px;
+            padding: 30px 30px 50px; /* Уменьшили верхний отступ */
             text-align: center;
             border-bottom: 1px solid rgba(107, 28, 35, 0.1);
         }
@@ -115,23 +110,45 @@
         }
 
         /* ===== ТИТУЛЬНАЯ ===== */
-        .hero { padding: 60px 20px 20px 20px; text-align: center; }
-        .hero-subtitle {
-            font-size: 12px;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            margin-bottom: 20px;
-            color: #777;
-        }
-        .hero h1 { font-size: 64px; line-height: 1.1; margin-bottom: 10px; }
+        .hero { padding: 60px 20px 0; text-align: center; } /* Убрали нижний паддинг */
         
-        /* Увеличенная дата под фото */
+        .hero-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-style: italic;
+            letter-spacing: 1px;
+            text-transform: none;
+            margin-bottom: 25px;
+            color: var(--maroon);
+            line-height: 1.4;
+        }
+        
+        .hero h1 { font-size: 54px; line-height: 1.1; margin-bottom: 10px; }
+        
+        /* Сдвиг имен в стороны */
+        .name-k { display: inline-block; transform: translateX(-25px); }
+        .name-i { display: inline-block; transform: translateX(25px); }
+        
+        /* Обрезка верхних 20% фото через object-fit и фиксированную высоту */
+        .hero-img {
+            width: 100%;
+            max-width: 300px;
+            height: 350px;
+            object-fit: cover;
+            object-position: center 80%; /* Фокус на нижнюю часть фото */
+            border-radius: 20px;
+            margin: 20px auto 0;
+            display: block;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
         .hero-date {
             font-family: 'Playfair Display', serif;
-            font-size: 28px; /* Было 24px, стало 28px */
+            font-size: 28px;
             font-style: italic;
             color: var(--maroon);
-            margin-top: 20px;
+            margin-top: 25px;
+            margin-bottom: 10px; /* Уменьшили пробел снизу */
             letter-spacing: 0.5px;
         }
 
@@ -161,11 +178,11 @@
         }
         .calendar-grid .active { color: white; font-weight: bold; z-index: 1; }
         
-        /* Сердечко в календаре увеличено до 55px */
+        /* Сердечко на ПК */
         .calendar-grid .active::before {
             content: "♥";
             color: var(--maroon);
-            font-size: 55px; 
+            font-size: 52px; 
             position: absolute;
             top: 50%; left: 50%;
             transform: translate(-50%, -50%);
@@ -278,12 +295,19 @@
 
         /* ===== МОБИЛЬНАЯ ===== */
         @media (max-width: 768px) {
-            .hero h1 { font-size: 48px; }
+            .hero h1 { font-size: 44px; }
+            .name-k { transform: translateX(-15px); }
+            .name-i { transform: translateX(15px); }
             .hero-date { font-size: 24px; }
             .section { padding: 30px 15px; }
             .timeline-time { font-size: 48px; }
             .timeline-time.tbd { font-size: 40px; }
             .music-btn { top: 16px; right: 16px; width: 48px; height: 48px; }
+            
+            /* Уменьшаем сердечко в календаре для мобильных */
+            .calendar-grid .active::before {
+                font-size: 40px;
+            }
         }
     </style>
 </head>
@@ -292,7 +316,7 @@
     <div class="bg-wrapper" aria-hidden="true">
         <div class="bg-blur"></div>
         <div class="bg-main"></div>
-        <div class="bg-overlay"></div> <!-- Слой для затемнения -->
+        <div class="bg-overlay"></div>
     </div>
 
     <button id="music-btn" class="music-btn" aria-label="Включить музыку" aria-pressed="false">
@@ -305,21 +329,20 @@
         <div class="hero">
             <p class="hero-subtitle" id="guest-greeting">Приглашаем<br>на нашу свадьбу</p>
             <h1>
-                Кирилл<br>
-                <span class="amp">&amp;</span>
-                <br>Ира
+                <span class="name-k">Кирилл</span><br>
+                <span class="amp">и</span><br>
+                <span class="name-i">Ира</span>
             </h1>
-            <img src="IMG_0484.jpg" alt="Наше фото"
-                 style="width: 100%; max-width: 300px; border-radius: 20px; margin: 20px auto 0; display: block; box-shadow: 0 10px 20px rgba(0,0,0,0.1);">
             
-            <!-- Увеличенная дата -->
+            <img src="IMG_0484.jpg" alt="Наше фото" class="hero-img">
+            
             <p class="hero-date">15 июля 2027 · 10:40</p>
         </div>
 
         <div class="section">
             <p>Мы решили пожениться!</p>
             <p style="margin-bottom: 20px;">Приглашаем тебя разделить с нами это радостное событие :)</p>
-            <h2>С любовью, Кирилл <span class="amp">&amp;</span> Ира</h2>
+            <h2>С любовью, Кирилл <span class="amp">и</span> Ира</h2>
 
             <div class="calendar">
                 <h3>Июль 2027</h3>
@@ -331,7 +354,7 @@
                     <div>19</div><div>20</div><div>21</div><div>22</div><div>23</div><div>24</div><div>25</div>
                 </div>
             </div>
-            <div class="divider">К <span class="amp">&amp;</span> И</div>
+            <div class="divider">К <span class="amp">и</span> И</div>
         </div>
 
         <div class="section">
@@ -351,7 +374,7 @@
                 <div class="timeline-title">Банкет</div>
                 <div class="timeline-location">наб. Обводного канала 199</div>
             </div>
-            <div class="divider">К <span class="amp">&amp;</span> И</div>
+            <div class="divider">К <span class="amp">и</span> И</div>
         </div>
 
         <div class="section">
@@ -375,7 +398,7 @@
             <p style="font-size: 14px; margin-bottom: 20px;">Праздничный! Без ограничений по цветовой гамме</p>
             <img src="kiss.jpg" alt="Наше фото"
                  style="width: 100%; max-width: 300px; border-radius: 20px; margin: 0 auto; display: block; box-shadow: 0 10px 20px rgba(0,0,0,0.1);">
-            <div class="divider">К <span class="amp">&amp;</span> И</div>
+            <div class="divider">К <span class="amp">и</span> И</div>
         </div>
 
         <div class="section">
@@ -417,12 +440,12 @@
         setInterval(updateCountdown, 1000);
         updateCountdown();
 
-        // --- Музыка (snowsong.mp3) ---
+        // --- Музыка ---
         (function () {
             const btn = document.getElementById('music-btn');
             const icon = document.getElementById('music-icon');
             
-            const audio = new Audio('snowsong.mp3?v=2'); // Обновил версию, чтобы точно подтянулся файл
+            const audio = new Audio('snowsong.mp3?v=2');
             audio.loop = true;
             audio.volume = 0.7;
             
