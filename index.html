@@ -26,7 +26,7 @@
             padding: 40px 20px;
         }
 
-        /* ===== ФОН ===== */
+        /* ===== ФОН (ПК: отдалено, Мобильные: больше места для лиц) ===== */
         .bg-wrapper {
             position: fixed; inset: 0; z-index: -1; overflow: hidden;
             background: #2a2020;
@@ -35,18 +35,27 @@
         .bg-main {
             position: absolute; inset: 0;
             background-image: url('IMG_0670.jpg');
-            background-size: cover;
-            background-position: center 25%;
             background-repeat: no-repeat;
+            background-position: center 25%;
         }
+        
+        /* На компьютере отдаляем фото на 12% (110-115%), чтобы было видно больше пространства */
+        .bg-main { background-size: auto 112%; }
+        
         .bg-blur {
             filter: blur(30px) brightness(0.6);
             transform: scale(1.15);
             opacity: 0;
             transition: opacity 0.4s ease;
+            background-size: cover;
         }
+
         @media (max-width: 768px) {
-            .bg-main { background-size: auto 70%; background-position: center center; }
+            /* На телефоне: за счет большого scale и auto-высоты лица смещаются к центру и не обрезаются */
+            .bg-main { 
+                background-size: auto 100%; 
+                background-position: center center; 
+            }
             .bg-blur { opacity: 1; }
         }
 
@@ -68,14 +77,17 @@
             text-align: center;
         }
 
-        /* ===== АМПЕРСАНД-СЕРДЦЕ (SVG) ===== */
+        /* ===== АМПЕРСАНД-СЕРДЦЕ (Плавный каллиграфический SVG) ===== */
         .amp-heart {
             display: inline-block;
             vertical-align: middle;
-            width: 1.1em;  /* Масштабируется относительно шрифта */
+            width: 1.1em;  
             height: 1.1em;
             margin: 0 0.1em;
-            fill: var(--maroon);
+            fill: none;
+            stroke: var(--maroon);
+            stroke-linecap: round;
+            stroke-linejoin: round;
         }
 
         .section {
@@ -99,7 +111,7 @@
             margin: 0 15px;
         }
 
-        /* ===== ТИТУЛЬНАЯ ===== */
+        /* ===== ТИТУЛЬНАЯ (Имена уменьшены на 1 размер: 72px -> 64px) ===== */
         .hero { padding: 60px 20px 20px 20px; text-align: center; }
         .hero-subtitle {
             font-size: 12px;
@@ -108,7 +120,7 @@
             margin-bottom: 20px;
             color: #777;
         }
-        .hero h1 { font-size: 72px; line-height: 1.1; margin-bottom: 10px; }
+        .hero h1 { font-size: 64px; line-height: 1.1; margin-bottom: 10px; } /* Было 72px */
         .hero-date {
             font-family: 'Playfair Display', serif;
             font-size: 24px;
@@ -117,7 +129,7 @@
             margin-top: 20px;
         }
 
-        /* ===== КАЛЕНДАРЬ ===== */
+        /* ===== КАЛЕНДАРЬ (Сердечко увеличено до 52px) ===== */
         .calendar {
             background: #fff;
             border: 1px solid #eee;
@@ -145,7 +157,7 @@
         .calendar-grid .active::before {
             content: "♥";
             color: var(--maroon);
-            font-size: 49px; /* Увеличено до 49px */
+            font-size: 52px; /* Было 49px — увеличено на 3px */
             position: absolute;
             top: 50%; left: 50%;
             transform: translate(-50%, -50%);
@@ -258,7 +270,7 @@
 
         /* ===== МОБИЛЬНАЯ ===== */
         @media (max-width: 768px) {
-            .hero h1 { font-size: 56px; }
+            .hero h1 { font-size: 48px; } /* Пропорционально уменьшен на телефоне */
             .section { padding: 30px 15px; }
             .timeline-time { font-size: 48px; }
             .timeline-time.tbd { font-size: 40px; }
@@ -273,27 +285,31 @@
         <div class="bg-main"></div>
     </div>
 
-    <audio id="bg-music" loop preload="none">
-        <source src="music.mp3" type="audio/mpeg">
-    </audio>
     <button id="music-btn" class="music-btn" aria-label="Включить музыку" aria-pressed="false">
         <svg id="music-icon" viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
             <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
         </svg>
     </button>
 
+    <!-- Шаблон амперсанда вынесен в <defs>, чтобы не дублировать код -->
+    <svg style="display: none;">
+        <defs>
+            <g id="amp-symbol" fill="none" stroke="var(--maroon)" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Внешний контур сердца -->
+                <path d="M 50,83 C 20,60 5,35 20,20 C 35,5 50,25 50,25 C 50,25 65,5 80,20 C 95,35 80,60 50,83 Z" stroke-width="2.5"/>
+                <!-- Внутренний амперсанд (плавный, без заломов) -->
+                <path d="M 50,30 C 42,30 35,38 42,46 C 50,55 58,38 50,30 Z" stroke-width="2.5" />
+                <path d="M 42,46 C 32,58 40,70 50,70 M 42,46 L 58,34 C 65,26 58,20 50,26" stroke-width="2.5" />
+            </g>
+        </defs>
+    </svg>
+
     <div class="card">
         <div class="hero">
             <p class="hero-subtitle" id="guest-greeting">Приглашаем<br>на нашу свадьбу</p>
             <h1>
                 Кирилл<br>
-                <svg class="amp-heart" viewBox="0 0 100 100" aria-label="амперсанд-сердце">
-                    <!-- Упрощённый каллиграфический амперсанд в форме сердца -->
-                    <path d="M50,85 C20,60 5,35 20,20 C35,5 50,25 50,40 C50,25 65,5 80,20 C95,35 80,60 50,85 Z" 
-                          fill="none" stroke="#6b1c23" stroke-width="4"/>
-                    <path d="M30,30 C40,20 50,40 50,55 C50,40 60,20 70,30" 
-                          fill="none" stroke="#6b1c23" stroke-width="3"/>
-                </svg>
+                <svg class="amp-heart" viewBox="0 0 100 100" aria-label="амперсанд-сердце"><use href="#amp-symbol"></use></svg>
                 <br>Ира
             </h1>
             <img src="IMG_0484.jpg" alt="Наше фото"
@@ -304,7 +320,9 @@
         <div class="section">
             <p>Мы решили пожениться!</p>
             <p style="margin-bottom: 20px;">Приглашаем тебя разделить с нами это радостное событие :)</p>
-            <h2>С любовью, Кирилл <svg class="amp-heart" viewBox="0 0 100 100" aria-label="амперсанд-сердце"><path d="M50,85 C20,60 5,35 20,20 C35,5 50,25 50,40 C50,25 65,5 80,20 C95,35 80,60 50,85 Z" fill="none" stroke="#6b1c23" stroke-width="4"/><path d="M30,30 C40,20 50,40 50,55 C50,40 60,20 70,30" fill="none" stroke="#6b1c23" stroke-width="3"/></svg> Ира</h2>
+            <h2>С любовью, Кирилл 
+                <svg class="amp-heart" viewBox="0 0 100 100" aria-label="амперсанд-сердце"><use href="#amp-symbol"></use></svg> 
+            Ира</h2>
 
             <div class="calendar">
                 <h3>Июль 2027</h3>
@@ -316,7 +334,7 @@
                     <div>19</div><div>20</div><div>21</div><div>22</div><div>23</div><div>24</div><div>25</div>
                 </div>
             </div>
-            <div class="divider">К <svg class="amp-heart" viewBox="0 0 100 100" aria-label="амперсанд-сердце"><path d="M50,85 C20,60 5,35 20,20 C35,5 50,25 50,40 C50,25 65,5 80,20 C95,35 80,60 50,85 Z" fill="none" stroke="#6b1c23" stroke-width="4"/><path d="M30,30 C40,20 50,40 50,55 C50,40 60,20 70,30" fill="none" stroke="#6b1c23" stroke-width="3"/></svg> И</div>
+            <div class="divider">К <svg class="amp-heart" viewBox="0 0 100 100" aria-label="амперсанд-сердце"><use href="#amp-symbol"></use></svg> И</div>
         </div>
 
         <div class="section">
@@ -336,7 +354,7 @@
                 <div class="timeline-title">Банкет</div>
                 <div class="timeline-location">наб. Обводного канала 199</div>
             </div>
-            <div class="divider">К <svg class="amp-heart" viewBox="0 0 100 100" aria-label="амперсанд-сердце"><path d="M50,85 C20,60 5,35 20,20 C35,5 50,25 50,40 C50,25 65,5 80,20 C95,35 80,60 50,85 Z" fill="none" stroke="#6b1c23" stroke-width="4"/><path d="M30,30 C40,20 50,40 50,55 C50,40 60,20 70,30" fill="none" stroke="#6b1c23" stroke-width="3"/></svg> И</div>
+            <div class="divider">К <svg class="amp-heart" viewBox="0 0 100 100" aria-label="амперсанд-сердце"><use href="#amp-symbol"></use></svg> И</div>
         </div>
 
         <div class="section">
@@ -360,7 +378,7 @@
             <p style="font-size: 14px; margin-bottom: 20px;">Праздничный! Без ограничений по цветовой гамме</p>
             <img src="kiss.jpg" alt="Наше фото"
                  style="width: 100%; max-width: 300px; border-radius: 20px; margin: 0 auto; display: block; box-shadow: 0 10px 20px rgba(0,0,0,0.1);">
-            <div class="divider">К <svg class="amp-heart" viewBox="0 0 100 100" aria-label="амперсанд-сердце"><path d="M50,85 C20,60 5,35 20,20 C35,5 50,25 50,40 C50,25 65,5 80,20 C95,35 80,60 50,85 Z" fill="none" stroke="#6b1c23" stroke-width="4"/><path d="M30,30 C40,20 50,40 50,55 C50,40 60,20 70,30" fill="none" stroke="#6b1c23" stroke-width="3"/></svg> И</div>
+            <div class="divider">К <svg class="amp-heart" viewBox="0 0 100 100" aria-label="амперсанд-сердце"><use href="#amp-symbol"></use></svg> И</div>
         </div>
 
         <div class="section">
@@ -385,6 +403,7 @@
     </div>
 
     <script>
+        // --- Таймер ---
         const weddingDate = new Date('2027-07-15T10:40:00').getTime();
         function updateCountdown() {
             const now = new Date().getTime();
@@ -401,36 +420,40 @@
         setInterval(updateCountdown, 1000);
         updateCountdown();
 
+        // --- Музыка (через new Audio, чтобы обойти блокировки GitHub Pages) ---
         (function () {
-            const btn   = document.getElementById('music-btn');
-            const icon  = document.getElementById('music-icon');
-            const audio = document.getElementById('bg-music');
-
+            const btn = document.getElementById('music-btn');
+            const icon = document.getElementById('music-icon');
+            
+            // Создаем объект Audio напрямую
+            const audio = new Audio('music.mp3');
+            audio.loop = true;
             audio.volume = 0.7;
-
+            
             let playing = false;
-            const PLAY_PATH  = 'M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z';
+            const PLAY_PATH = 'M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z';
             const PAUSE_PATH = 'M6 19h4V5H6v14zm8-14v14h4V5h-4z';
 
             btn.addEventListener('click', () => {
                 if (playing) {
                     audio.pause();
                     icon.innerHTML = `<path d="${PLAY_PATH}"/>`;
-                    btn.setAttribute('aria-label', 'Включить музыку');
-                    btn.setAttribute('aria-pressed', 'false');
                     btn.classList.remove('playing');
                 } else {
-                    audio.load(); // Принудительная загрузка перед воспроизведением
-                    audio.play().catch(err => console.warn('Не удалось воспроизвести музыку:', err));
-                    icon.innerHTML = `<path d="${PAUSE_PATH}"/>`;
-                    btn.setAttribute('aria-label', 'Выключить музыку');
-                    btn.setAttribute('aria-pressed', 'true');
-                    btn.classList.add('playing');
+                    // Обработка ошибок на случай, если файл не найден
+                    audio.play().then(() => {
+                        icon.innerHTML = `<path d="${PAUSE_PATH}"/>`;
+                        btn.classList.add('playing');
+                    }).catch(err => {
+                        console.error('Ошибка воспроизведения:', err);
+                        alert('Не удалось воспроизвести музыку. Возможно, файл music.mp3 не загружен или браузер блокирует воспроизведение.');
+                    });
                 }
                 playing = !playing;
             });
         })();
 
+        // --- Персонализация ---
         (function () {
             const params = new URLSearchParams(window.location.search);
             const guestName = params.get('name');
