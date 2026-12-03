@@ -7,7 +7,6 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- Убрали Marck Script, так как буква "и" теперь в Playfair Display -->
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
 
     <style>
@@ -76,10 +75,13 @@
             text-align: center;
         }
 
-        /* Буква "и" теперь наследует шрифт h1 (Playfair Display) */
+        /* ===== КРАСИВАЯ БУКВА "и" ===== */
         .amp {
+            font-family: 'Playfair Display', serif;
+            font-style: italic; /* Делаем курсивом для изящества */
+            font-weight: 400;
             display: inline-block;
-            font-size: 1em;
+            font-size: 1.2em; /* Чуть крупнее основного текста */
             line-height: 1;
             vertical-align: middle;
             color: var(--maroon);
@@ -93,13 +95,18 @@
         }
         .section:last-child { border-bottom: none; }
 
+        /* Разделитель: буква "и" здесь должна быть чуть меньше */
         .divider {
             display: flex; align-items: center; justify-content: center;
             margin: 30px 0;
             color: var(--maroon);
             font-family: 'Playfair Display', serif;
-            font-size: 14px;
+            font-size: 16px;
             letter-spacing: 2px;
+        }
+        .divider .amp {
+            font-size: 1.1em; /* В разделителе делаем её аккуратнее */
+            margin: 0 0.15em;
         }
         .divider::before, .divider::after {
             content: ""; height: 1px; width: 60px;
@@ -122,24 +129,21 @@
         
         .hero h1 { font-size: 54px; line-height: 1.1; margin-bottom: 10px; }
         
-        /* Сдвигаем Кирилла еще левее */
         .name-k { display: inline-block; transform: translateX(-40px); }
         .name-i { display: inline-block; transform: translateX(20px); }
         
-        /* Уменьшили высоту до 280px, чтобы обрезать верхние 20% */
         .hero-img {
             width: 100%;
             max-width: 300px;
             height: 280px; 
             object-fit: cover;
-            object-position: center bottom; /* Фокус на самый низ */
+            object-position: center bottom;
             border-radius: 20px;
             margin: 20px auto 0;
             display: block;
             box-shadow: 0 10px 20px rgba(0,0,0,0.1);
         }
 
-        /* Дата крупнее, отступ снизу меньше */
         .hero-date {
             font-family: 'Playfair Display', serif;
             font-size: 32px; 
@@ -208,7 +212,6 @@
         .timeline-title { font-weight: 400; font-size: 18px; margin-bottom: 5px; }
         .timeline-location { font-size: 14px; color: #777; }
         
-        /* Линии стали толще (2px вместо 1px) */
         .timeline-item:not(:last-child)::after {
             content: "";
             display: block;
@@ -243,15 +246,13 @@
         }
         .btn:hover { background-color: #4a1116; }
 
-        /* ===== КАСТОМНАЯ АНКЕТА (RSVP) ===== */
+        /* ===== АНКЕТА (RSVP) ===== */
         .rsvp-form {
             max-width: 400px;
             margin: 0 auto;
             text-align: left;
         }
-        .form-group {
-            margin-bottom: 20px;
-        }
+        .form-group { margin-bottom: 20px; }
         .form-group label {
             display: block;
             font-size: 14px;
@@ -279,7 +280,6 @@
             min-height: 80px;
         }
         
-        /* Обновили стили для радио-кнопок (теперь они в столбик) */
         .radio-group {
             display: flex;
             flex-direction: column;
@@ -301,10 +301,7 @@
             accent-color: var(--maroon);
         }
         
-        .form-submit {
-            width: 100%;
-            margin-top: 10px;
-        }
+        .form-submit { width: 100%; margin-top: 10px; }
         .form-success {
             display: none;
             padding: 20px;
@@ -318,9 +315,7 @@
         }
 
         /* ===== ТАЙМЕР ===== */
-        .countdown {
-            display: flex; justify-content: center; gap: 15px; margin-top: 20px;
-        }
+        .countdown { display: flex; justify-content: center; gap: 15px; margin-top: 20px; }
         .countdown-block {
             background: rgba(107, 28, 35, 0.05);
             padding: 10px;
@@ -342,21 +337,12 @@
 
         /* ===== КНОПКА МУЗЫКИ ===== */
         .music-btn {
-            position: fixed;
-            top: 24px;
-            right: 24px;
-            width: 54px;
-            height: 54px;
-            border-radius: 50%;
-            background: var(--maroon);
-            color: #fff;
-            border: none;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.35);
-            z-index: 1000;
+            position: fixed; top: 24px; right: 24px;
+            width: 54px; height: 54px;
+            border-radius: 50%; background: var(--maroon); color: #fff;
+            border: none; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.35); z-index: 1000;
             transition: transform 0.25s ease, background 0.25s ease;
         }
         .music-btn:hover { background: #4a1116; transform: scale(1.08); }
@@ -573,7 +559,6 @@
             const safe = String(guestName)
                 .slice(0, 40)
                 .replace(/[<>&"']/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]));
-            // Добавлен восклицательный знак
             document.getElementById('guest-greeting').innerHTML = `${safe},<br>приглашаем<br>на нашу свадьбу!`;
         })();
 
