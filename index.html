@@ -5,18 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Кирилл и Ира — 15 июля 2027</title>
 
-<!-- Превью для мессенджеров. ВАЖНО: og:image должен быть абсолютным URL. -->
+<!-- Превью для мессенджеров -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Кирилл и Ира — 15 июля 2027">
 <meta property="og:description" content="Приглашаем на нашу свадьбу! 15 июля 2027">
-<meta property="og:image" content="https://chefirka.github.io/wedding/prev.jpg">
+<!-- ВАЖНО: см. объяснение ниже про кэш и версию v=2 -->
+<meta property="og:image" content="https://chefirka.github.io/wedding/prev.jpg?v=2">
 <meta property="og:url" content="https://chefirka.github.io/wedding/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#6b1c23">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+<!-- Подключили шрифт Lora -->
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{--maroon:#6b1c23;--bg-card:#fdfbf7;--text-main:#332b2b}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -67,12 +69,10 @@ h1,h2,h3{font-family:'Playfair Display',serif;color:var(--maroon);font-weight:60
   z-index:-1;
 }
 
-/* БУКВЫ "И" */
 .amp-small{font-family:inherit;font-style:normal;font-size:1em;color:inherit;margin:0 0.2em}
 
 /* ТИТУЛЬНАЯ */
 .hero{padding:60px 20px 10px;text-align:center}
-/* Шрифт теперь как у "Мы решили пожениться!" */
 .hero-subtitle{
   font-family:'Montserrat',sans-serif;
   font-size:18px;
@@ -84,18 +84,22 @@ h1,h2,h3{font-family:'Playfair Display',serif;color:var(--maroon);font-weight:60
   line-height:1.5;
 }
 
-/* ЛЕСЕНКА В ЗАГОЛОВКЕ */
-.hero-title{display:flex;flex-direction:column;align-items:center;margin-bottom:10px}
+/* ЗАГОЛОВОК ПО ЦЕНТРУ ШРИФТОМ LORA */
+.hero-title{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  margin-bottom:10px;
+}
 .hero-title .name{
   display:block;
+  font-family:'Lora',serif; /* Применили Lora */
   font-size:clamp(38px,10vw,54px);
   line-height:1.1;
   color:var(--maroon);
 }
-.hero-title .name:first-child{transform:translateX(-20px)}
-.hero-title .name:last-child{transform:translateX(20px)}
 .hero-title .amp{
-  font-family:'Playfair Display',serif;
+  font-family:'Lora',serif; /* Применили Lora */
   font-style:italic;
   font-weight:400;
   font-size:clamp(28px,7vw,38px);
@@ -105,7 +109,18 @@ h1,h2,h3{font-family:'Playfair Display',serif;color:var(--maroon);font-weight:60
 }
 
 .hero-img{width:100%;max-width:300px;height:280px;object-fit:cover;object-position:center bottom;border-radius:20px;margin:20px auto 0;display:block;box-shadow:0 10px 20px rgba(0,0,0,0.1)}
-.hero-date{font-family:'Playfair Display',serif;font-size:32px;font-style:normal;font-weight:600;color:var(--maroon);margin-top:20px;margin-bottom:5px;letter-spacing:normal}
+
+/* ДАТА ШРИФТОМ LORA */
+.hero-date{
+  font-family:'Lora',serif; /* Применили Lora */
+  font-size:32px;
+  font-style:normal;
+  font-weight:600;
+  color:var(--maroon);
+  margin-top:20px;
+  margin-bottom:5px;
+  letter-spacing:normal;
+}
 
 /* КАЛЕНДАРЬ */
 .calendar{background:#fff;border:1px solid #eee;border-radius:15px;padding:20px;max-width:300px;margin:20px auto;box-shadow:0 10px 20px rgba(0,0,0,0.03)}
@@ -159,8 +174,8 @@ textarea.form-control{resize:vertical;min-height:80px}
 @keyframes music-pulse{0%,100%{box-shadow:0 6px 20px rgba(107,28,35,0.4)}50%{box-shadow:0 6px 30px rgba(107,28,35,0.8)}}
 
 @media (max-width:768px){
-/* Возвращаем нормальные отступы, чтобы карточка не была на всю ширину экрана, и было видно фон */
-body{padding:24px 16px}
+/* Увеличиваем отступы по бокам. Теперь карточка будет еще уже, а фон шире */
+body{padding:20px 32px}
 .hero-date{font-size:24px}
 .section{padding:30px 15px}
 .timeline-time{font-size:48px}
@@ -168,11 +183,9 @@ body{padding:24px 16px}
 .music-btn{top:16px;right:16px;width:48px;height:48px}
 .calendar-grid .active::before{font-size:40px}
 
-/* Убираем растягивание фото на всю ширину, чтобы они помещались в суженную карточку */
 .hero-img{max-width:100%;width:100%;height:auto;margin:20px auto 0;border-radius:16px;}
 .dress-img-wrap{max-width:100%;width:100%;margin:0 auto;border-radius:16px;}
 
-/* Сердечко и текст чуть компактнее */
 .divider-heart{width:76px;height:60px;font-size:10px}
 .divider-heart .amp-classic{font-size:13px;}
 }
@@ -196,7 +209,6 @@ body{padding:24px 16px}
 <span class="name">Ира</span>
 </h1>
 <img src="IMG_0484.jpg" alt="Наше фото" class="hero-img">
-<!-- Убрали точку -->
 <p class="hero-date">15 июля 2027, четверг 10:40</p>
 </div>
 
@@ -322,7 +334,6 @@ function updateCountdown() {
   document.getElementById('minutes').innerText = minutes;
   document.getElementById('seconds').innerText = seconds;
   
-  // Исправлены падежи для фразы "Свадьба через..." (винительный падеж)
   document.getElementById('days-label').innerText = plural(days, 'день', 'дня', 'дней');
   document.getElementById('hours-label').innerText = plural(hours, 'час', 'часа', 'часов');
   document.getElementById('minutes-label').innerText = plural(minutes, 'минуту', 'минуты', 'минут');
@@ -334,7 +345,7 @@ updateCountdown();
 (function () {
 const btn = document.getElementById('music-btn');
 const icon = document.getElementById('music-icon');
-const audio = new Audio('music.mp3?v=2'); // Обновил на music.mp3, так как на скриншоте файл переименован
+const audio = new Audio('music.mp3?v=2');
 audio.loop = true; audio.volume = 0.7;
 let playing = false;
 const PLAY_PATH = 'M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z';
