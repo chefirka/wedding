@@ -257,22 +257,39 @@ const safe = String(guestName).slice(0, 40).replace(/[<>&"']/g, c => ({'<':'&lt;
 document.getElementById('guest-greeting').innerHTML = `${safe},<br>приглашаем<br>на нашу свадьбу!`;
 })();
 
-const SCRIPT_URL = "ВАША_ССЫЛКА_ИЗ_GOOGLE_APPS_SCRIPT"; 
-document.getElementById('rsvp-form').addEventListener('submit', function(e) {
-e.preventDefault(); 
-const submitBtn = document.getElementById('submit-btn');
-submitBtn.innerText = "ОТПРАВКА..."; submitBtn.disabled = true;
-const formData = new FormData(this);
-fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: formData })
-.then(() => {
-document.getElementById('rsvp-form').style.display = 'none';
-document.getElementById('form-success').style.display = 'block';
-}).catch(error => {
-console.error('Ошибка:', error);
-document.getElementById('rsvp-form').style.display = 'none';
-document.getElementById('form-success').style.display = 'block';
-});
-});
+         // --- ОТПРАВКА АНКЕТЫ ---
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw3wOoKNqeIXPfomd4wzKBOcJ4Y-BrOpb1KzMoIHzOVyvrRRQwZId_C77T_cYwBNjJn/exec"; 
+
+        document.getElementById('rsvp-form').addEventListener('submit', function(e) {
+            e.preventDefault(); 
+            const submitBtn = document.getElementById('submit-btn');
+            submitBtn.innerText = "ОТПРАВКА..."; 
+            submitBtn.disabled = true;
+
+            // Создаем скрытый iframe для отправки без блокировок браузера
+            let iframe = document.getElementById('hidden_iframe');
+            if (!iframe) {
+                iframe = document.createElement('iframe');
+                iframe.name = 'hidden_iframe';
+                iframe.id = 'hidden_iframe';
+                iframe.style.display = 'none';
+                document.body.appendChild(iframe);
+            }
+
+            // Меняем метод отправки формы и её цель на этот iframe
+            this.action = SCRIPT_URL;
+            this.method = 'POST';
+            this.target = 'hidden_iframe';
+            
+            // Отправляем
+            this.submit();
+
+            // Сразу показываем сообщение об успехе
+            setTimeout(() => {
+                document.getElementById('rsvp-form').style.display = 'none';
+                document.getElementById('form-success').style.display = 'block';
+            }, 500);
+        });
 </script>
 </body>
 </html>
