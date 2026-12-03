@@ -144,33 +144,23 @@ body.locked { overflow: hidden; }
   60% { transform: translateY(-4px); }
 }
 
-/* МОБИЛЬНАЯ ВЕРСИЯ ОБЛОЖКИ */
+/* МОБИЛЬНАЯ ВЕРСИЯ ОБЛОЖКИ (возвращена как было) */
 @media (max-width: 768px) {
   .cover-img-wrapper {
-    height: 100%;
+    height: 80vh; /* Обрезаем нижние 20% */
   }
   .cover-img {
-    background-size: cover;
+    background-size: contain; /* Отдаляем фото */
     background-position: center top;
   }
-  .cover-content {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-  }
   .cover-top {
-    position: static;
-    width: 100%;
-    margin-bottom: 20px;
+    top: 2%; /* Поднимаем текст наверх */
   }
   .cover-bottom {
-    position: static;
-    width: 100%;
+    top: 40%; /* Поднимаем нижний блок вверх */
   }
   .cover-names {
-    font-size: 65px;
+    font-size: 65px; /* Слегка уменьшено */
   }
   .cover-amp {
     font-size: 38px;
@@ -184,14 +174,14 @@ body.locked { overflow: hidden; }
     margin-bottom: 15px;
   }
   body {
-    background-color: #2a2020;
+    background-color: #2a2020; /* Темный фон для тела */
   }
 }
 
 /* ПК ВЕРСИЯ ОБЛОЖКИ */
 @media (min-width: 769px) {
   .cover-img {
-    background-position: center 15%;
+    background-position: center 25%; /* Синхронизировано с фоном после нажатия */
   }
   .cover-top {
     top: 2%;
@@ -697,7 +687,7 @@ if (gender === 'm') {
     prefix = "Дорогие";
 }
 
-// Делаем первую строку красной, как и просили
+// Делаем первую строку красной
 greetingEl.innerHTML = `<span style="color:var(--maroon); font-weight:600;">${prefix} ${safeName},</span><br><span class="greeting-marry">мы решили пожениться!</span>`;
 })();
 
