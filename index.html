@@ -43,14 +43,21 @@ h1,h2,h3{font-family:'Playfair Display',serif;color:var(--maroon);font-weight:60
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  width:80px;
-  height:64px;
-  padding-bottom:10px;
-  font-family:'Playfair Display',serif;
-  font-size:13px;
-  letter-spacing:2px;
-  color:var(--maroon);
+  width:90px;
+  height:72px;
+  padding-bottom:12px;
+  font-family:'Montserrat',sans-serif;
+  font-size:11px;
+  letter-spacing:1px;
+  color:rgba(107,28,35,0.3);
   z-index:0;
+  text-transform:uppercase;
+}
+.divider-heart .amp-classic{
+  font-family:'Playfair Display',serif;
+  font-style:normal;
+  font-size:15px;
+  margin:0 2px;
 }
 .divider-heart::before{
   content:"";
@@ -65,7 +72,17 @@ h1,h2,h3{font-family:'Playfair Display',serif;color:var(--maroon);font-weight:60
 
 /* ТИТУЛЬНАЯ */
 .hero{padding:60px 20px 10px;text-align:center}
-.hero-subtitle{font-family:'Playfair Display',serif;font-size:20px;font-style:italic;letter-spacing:1px;margin-bottom:25px;color:var(--maroon);line-height:1.4}
+/* Шрифт теперь как у "Мы решили пожениться!" */
+.hero-subtitle{
+  font-family:'Montserrat',sans-serif;
+  font-size:18px;
+  font-weight:400;
+  font-style:normal;
+  letter-spacing:0;
+  margin-bottom:20px;
+  color:var(--text-main);
+  line-height:1.5;
+}
 
 /* ЛЕСЕНКА В ЗАГОЛОВКЕ */
 .hero-title{display:flex;flex-direction:column;align-items:center;margin-bottom:10px}
@@ -142,20 +159,22 @@ textarea.form-control{resize:vertical;min-height:80px}
 @keyframes music-pulse{0%,100%{box-shadow:0 6px 20px rgba(107,28,35,0.4)}50%{box-shadow:0 6px 30px rgba(107,28,35,0.8)}}
 
 @media (max-width:768px){
-body{padding:16px 8px}
-.hero-date{font-size:26px}
+/* Возвращаем нормальные отступы, чтобы карточка не была на всю ширину экрана, и было видно фон */
+body{padding:24px 16px}
+.hero-date{font-size:24px}
 .section{padding:30px 15px}
 .timeline-time{font-size:48px}
 .timeline-time.tbd{font-size:40px}
 .music-btn{top:16px;right:16px;width:48px;height:48px}
 .calendar-grid .active::before{font-size:40px}
 
-/* Фото — на всю ширину карточки, без обрезки лиц */
-.hero-img{max-width:none;width:calc(100% + 40px);height:auto;margin:20px -20px 0;border-radius:0}
-.dress-img-wrap{max-width:none;width:calc(100% + 30px);margin:0 -15px;border-radius:0}
+/* Убираем растягивание фото на всю ширину, чтобы они помещались в суженную карточку */
+.hero-img{max-width:100%;width:100%;height:auto;margin:20px auto 0;border-radius:16px;}
+.dress-img-wrap{max-width:100%;width:100%;margin:0 auto;border-radius:16px;}
 
-/* Сердечко чуть компактнее */
-.divider-heart{width:68px;height:54px;font-size:12px}
+/* Сердечко и текст чуть компактнее */
+.divider-heart{width:76px;height:60px;font-size:10px}
+.divider-heart .amp-classic{font-size:13px;}
 }
 </style>
 </head>
@@ -177,7 +196,8 @@ body{padding:16px 8px}
 <span class="name">Ира</span>
 </h1>
 <img src="IMG_0484.jpg" alt="Наше фото" class="hero-img">
-<p class="hero-date">15 июля 2027, четверг · 10:40</p>
+<!-- Убрали точку -->
+<p class="hero-date">15 июля 2027, четверг 10:40</p>
 </div>
 
 <div class="section">
@@ -194,7 +214,7 @@ body{padding:16px 8px}
 <div>19</div><div>20</div><div>21</div><div>22</div><div>23</div><div>24</div><div>25</div>
 </div>
 </div>
-<div class="divider"><span class="divider-heart">К &amp; И</span></div>
+<div class="divider"><span class="divider-heart">К <span class="amp-classic">&amp;</span> И</span></div>
 </div>
 
 <div class="section">
@@ -210,11 +230,11 @@ body{padding:16px 8px}
 <div class="timeline-location">Санкт-Петербург, ул. Фурштатская, д.52</div>
 </div>
 <div class="timeline-item">
-<div class="timeline-time tbd">Время уточняется<br><span class="tbd-note">(ориентировочно начало в 13:00–16:00)</span></div>
+<div class="timeline-time tbd">Время уточняется<br><span class="tbd-note">(ориентировочно начало в 13:00-15:00)</span></div>
 <div class="timeline-title">Банкет</div>
 <div class="timeline-location">наб. Обводного канала 199</div>
 </div>
-<div class="divider"><span class="divider-heart">К &amp; И</span></div>
+<div class="divider"><span class="divider-heart">К <span class="amp-classic">&amp;</span> И</span></div>
 </div>
 
 <div class="section">
@@ -237,7 +257,7 @@ body{padding:16px 8px}
 <div class="dress-img-wrap">
 <img src="kiss.jpg" alt="Наше фото" class="dress-img">
 </div>
-<div class="divider"><span class="divider-heart">К &amp; И</span></div>
+<div class="divider"><span class="divider-heart">К <span class="amp-classic">&amp;</span> И</span></div>
 </div>
 
 <div class="section">
@@ -296,14 +316,17 @@ function updateCountdown() {
   const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
   const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
   const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+  
   document.getElementById('days').innerText = days;
   document.getElementById('hours').innerText = hours;
   document.getElementById('minutes').innerText = minutes;
   document.getElementById('seconds').innerText = seconds;
+  
+  // Исправлены падежи для фразы "Свадьба через..." (винительный падеж)
   document.getElementById('days-label').innerText = plural(days, 'день', 'дня', 'дней');
   document.getElementById('hours-label').innerText = plural(hours, 'час', 'часа', 'часов');
-  document.getElementById('minutes-label').innerText = plural(minutes, 'минута', 'минуты', 'минут');
-  document.getElementById('seconds-label').innerText = plural(seconds, 'секунда', 'секунды', 'секунд');
+  document.getElementById('minutes-label').innerText = plural(minutes, 'минуту', 'минуты', 'минут');
+  document.getElementById('seconds-label').innerText = plural(seconds, 'секунду', 'секунды', 'секунд');
 }
 setInterval(updateCountdown, 1000);
 updateCountdown();
@@ -311,7 +334,7 @@ updateCountdown();
 (function () {
 const btn = document.getElementById('music-btn');
 const icon = document.getElementById('music-icon');
-const audio = new Audio('snowsong.mp3?v=2');
+const audio = new Audio('music.mp3?v=2'); // Обновил на music.mp3, так как на скриншоте файл переименован
 audio.loop = true; audio.volume = 0.7;
 let playing = false;
 const PLAY_PATH = 'M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z';
@@ -363,7 +386,7 @@ document.getElementById('rsvp-form').addEventListener('submit', function(e) {
         const firstName = nameVal.split(/\s+/)[0];
         const success = document.getElementById('form-success');
         if (firstName) {
-            success.textContent = `Спасибо, ${firstName}! Ваша анкета отравлена. Ждём вас!`;
+            success.textContent = `Спасибо, ${firstName}! Ваша анкета отправлена. Ждём вас!`;
         }
         document.getElementById('rsvp-form').style.display = 'none';
         success.style.display = 'block';
