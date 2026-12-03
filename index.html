@@ -278,7 +278,7 @@ h1,h2,h3{font-family:'Playfair Display',serif;color:var(--maroon);font-weight:60
   z-index:-1;
 }
 
-.amp-small{font-family:inherit;font-style:normal;font-size:1em;color:inherit;margin:0 0.2em}
+.amp-small{font-family:inherit;font-style:normal;font-size:1em;color:inherit;margin:0 4px;}
 
 /* ТИТУЛЬНАЯ */
 .hero{padding:60px 20px 10px;text-align:center}
@@ -342,10 +342,10 @@ h1,h2,h3{font-family:'Playfair Display',serif;color:var(--maroon);font-weight:60
 .date-extra {
     font-family: 'Lora', serif;
     font-size: 16px;
-    color: var(--text-main);
+    color: #777;
     margin-top: 15px;
     margin-bottom: 20px;
-    font-weight: 600;
+    font-weight: 400;
 }
 .love-sign {
     font-family: 'Montserrat', sans-serif;
@@ -483,9 +483,9 @@ h3.venue-title { font-size: 16px !important; }
 
 <div class="section">
 <p id="greeting-text">Дорогие гости,<br><span class="greeting-marry">мы решили пожениться!</span></p>
-<p style="margin-bottom:10px;font-size:16px">Приглашаем тебя разделить с нами это радостное событие :)</p>
+<p id="invite-text" style="margin-bottom:10px;font-size:16px">Приглашаем вас разделить с нами это радостное событие :)</p>
 <p class="date-extra">15 июля 2027, четверг 10:40</p>
-<h2 class="love-sign">С любовью, Кирилл <span class="amp-small">и</span> Ира</h2>
+<h2 class="love-sign">С любовью, Кирилл<span class="amp-small">и</span>Ира</h2>
 <div class="calendar">
 <h3>Июль 2027</h3>
 <div class="calendar-grid">
@@ -514,7 +514,7 @@ h3.venue-title { font-size: 16px !important; }
 <div class="timeline-item">
 <div class="timeline-time tbd">Время уточняется<br><span class="tbd-note">(ориентировочно <br>начало в 13:00-15:00)</span></div>
 <div class="timeline-title">Банкет</div>
-<div class="timeline-location">наб. Обводного канала 199</div>
+<div class="timeline-location">наб. Обводного канала, д. 199</div>
 </div>
 <div class="divider"><span class="divider-heart">К <span class="amp-classic">&amp;</span> И</span></div>
 </div>
@@ -545,7 +545,7 @@ h3.venue-title { font-size: 16px !important; }
 <div class="section">
 <h2 style="font-size:36px;margin-bottom:20px">Пожелания</h2>
 <h3 style="font-size:24px;margin-bottom:15px;font-family:'Playfair Display',serif;color:var(--maroon)">Подарки</h3>
-<p class="gift-text" style="font-size:16px;max-width:420px;margin:0 auto;text-wrap:pretty;text-wrap:balance">Ваше присутствие — лучший подарок для нас! Если вы всё же захотите нас порадовать, мы будем благодарны за вклад в нашу семейную копилку.</p>
+<p class="gift-text" style="font-size:16px;max-width:420px;margin:0 auto;font-family:'Lora', serif;color:#444;">Мы очень ценим Вашу заботу и внимание! Будем благодарны за вклад в бюджет нашей&nbsp;молодой&nbsp;семьи.</p>
 <div class="divider"><span class="divider-heart">К <span class="amp-classic">&amp;</span> И</span></div>
 </div>
 
@@ -555,7 +555,7 @@ h3.venue-title { font-size: 16px !important; }
 <form id="rsvp-form" class="rsvp-form">
 <div class="form-group">
 <label for="name">Ваши имя и фамилия *</label>
-<input type="text" id="name" name="name" class="form-control" required placeholder="Иван Иванов">
+<input type="text" id="name" name="name" class="form-control" required placeholder="Петя Васечкин">
 </div>
 <div class="form-group">
 <label>Вы придёте? *</label>
@@ -567,7 +567,7 @@ h3.venue-title { font-size: 16px !important; }
 </div>
 <div class="form-group">
 <label for="comments">Пожелания по еде или аллергии</label>
-<textarea id="comments" name="comments" class="form-control" placeholder="Например: вегетарианское меню, аллергия на орехи..."></textarea>
+<textarea id="comments" name="comments" class="form-control" placeholder="Например: вегетарианское меню, аллергия на орехи, непереносимость сыра..."></textarea>
 </div>
 <button type="submit" class="btn form-submit" id="submit-btn">ОТПРАВИТЬ АНКЕТУ</button>
 </form>
@@ -583,7 +583,7 @@ h3.venue-title { font-size: 16px !important; }
 <div class="countdown-block"><div class="countdown-num" id="minutes">0</div><div class="countdown-label" id="minutes-label">минут</div></div>
 <div class="countdown-block"><div class="countdown-num" id="seconds">0</div><div class="countdown-label" id="seconds-label">секунд</div></div>
 </div>
-<p style="margin-top:30px;font-family:'Playfair Display',serif;font-size:24px;color:var(--maroon)">Ждём вас!</p>
+<p id="waiting-text" style="margin-top:30px;font-family:'Playfair Display',serif;font-size:24px;color:var(--maroon)">Ждём вас!</p>
 </div>
 </div>
 
@@ -663,16 +663,27 @@ playing = !playing;
 });
 })();
 
-// Имена и склонения
+// Имена, склонения и изменение текста приглашения
 (function () {
 const params = new URLSearchParams(window.location.search);
 const guestName = params.get('name');
 const gender = params.get('g');
 
 const greetingEl = document.getElementById('greeting-text');
+const inviteText = document.getElementById('invite-text');
+const waitingText = document.getElementById('waiting-text');
+
+// Склонение для фраз "Приглашаем..." и "Ждём..."
+if (gender === 'm' || gender === 'f') {
+    inviteText.innerHTML = "Приглашаем тебя разделить с нами это радостное событие :)";
+    waitingText.innerHTML = "Ждём тебя!";
+} else {
+    inviteText.innerHTML = "Приглашаем вас разделить с нами это радостное событие :)";
+    waitingText.innerHTML = "Ждём вас!";
+}
 
 if (!guestName) {
-    greetingEl.innerHTML = `Дорогие гости,<br><span class="greeting-marry">мы решили пожениться!</span>`;
+    greetingEl.innerHTML = `<span style="color:var(--maroon); font-weight:600;">Дорогие гости,</span><br><span class="greeting-marry">мы решили пожениться!</span>`;
     return;
 }
 
@@ -687,7 +698,8 @@ if (gender === 'm') {
     prefix = "Дорогие";
 }
 
-greetingEl.innerHTML = `${prefix} ${safeName},<br><span class="greeting-marry">мы решили пожениться!</span>`;
+// Делаем первую строку красной, как и просили
+greetingEl.innerHTML = `<span style="color:var(--maroon); font-weight:600;">${prefix} ${safeName},</span><br><span class="greeting-marry">мы решили пожениться!</span>`;
 })();
 
 // Отправка формы
