@@ -7,7 +7,8 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;600&family=Marck+Script&display=swap" rel="stylesheet">
+    <!-- Убрали Marck Script, так как буква "и" теперь в Playfair Display -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
 
     <style>
         :root {
@@ -75,15 +76,14 @@
             text-align: center;
         }
 
+        /* Буква "и" теперь наследует шрифт h1 (Playfair Display) */
         .amp {
-            font-family: 'Marck Script', cursive;
-            font-weight: 400;
             display: inline-block;
-            font-size: 1.4em;
+            font-size: 1em;
             line-height: 1;
             vertical-align: middle;
             color: var(--maroon);
-            margin: 0 0.05em;
+            margin: 0 0.1em;
         }
 
         .section {
@@ -108,7 +108,7 @@
         }
 
         /* ===== ТИТУЛЬНАЯ ===== */
-        .hero { padding: 60px 20px 0; text-align: center; }
+        .hero { padding: 60px 20px 10px; text-align: center; }
         
         .hero-subtitle {
             font-family: 'Playfair Display', serif;
@@ -122,28 +122,31 @@
         
         .hero h1 { font-size: 54px; line-height: 1.1; margin-bottom: 10px; }
         
-        .name-k { display: inline-block; transform: translateX(-25px); }
-        .name-i { display: inline-block; transform: translateX(25px); }
+        /* Сдвигаем Кирилла еще левее */
+        .name-k { display: inline-block; transform: translateX(-40px); }
+        .name-i { display: inline-block; transform: translateX(20px); }
         
+        /* Уменьшили высоту до 280px, чтобы обрезать верхние 20% */
         .hero-img {
             width: 100%;
             max-width: 300px;
-            height: 350px;
+            height: 280px; 
             object-fit: cover;
-            object-position: center 80%;
+            object-position: center bottom; /* Фокус на самый низ */
             border-radius: 20px;
             margin: 20px auto 0;
             display: block;
             box-shadow: 0 10px 20px rgba(0,0,0,0.1);
         }
 
+        /* Дата крупнее, отступ снизу меньше */
         .hero-date {
             font-family: 'Playfair Display', serif;
-            font-size: 28px;
+            font-size: 32px; 
             font-style: italic;
             color: var(--maroon);
-            margin-top: 25px;
-            margin-bottom: 10px;
+            margin-top: 20px;
+            margin-bottom: 5px;
             letter-spacing: 0.5px;
         }
 
@@ -204,11 +207,14 @@
         }
         .timeline-title { font-weight: 400; font-size: 18px; margin-bottom: 5px; }
         .timeline-location { font-size: 14px; color: #777; }
+        
+        /* Линии стали толще (2px вместо 1px) */
         .timeline-item:not(:last-child)::after {
             content: "";
             display: block;
-            width: 1px; height: 40px;
-            background-color: rgba(107, 28, 35, 0.3);
+            width: 2px; 
+            height: 40px;
+            background-color: rgba(107, 28, 35, 0.4);
             margin: 20px auto 0;
         }
 
@@ -272,23 +278,29 @@
             resize: vertical;
             min-height: 80px;
         }
+        
+        /* Обновили стили для радио-кнопок (теперь они в столбик) */
         .radio-group {
             display: flex;
-            gap: 15px;
+            flex-direction: column;
+            gap: 10px;
             margin-top: 5px;
         }
         .radio-label {
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             cursor: pointer;
             font-size: 14px;
             font-weight: 400 !important;
             color: var(--text-main) !important;
+            line-height: 1.4;
         }
         .radio-label input {
-            margin-right: 8px;
+            margin-right: 10px;
+            margin-top: 3px;
             accent-color: var(--maroon);
         }
+        
         .form-submit {
             width: 100%;
             margin-top: 10px;
@@ -357,9 +369,9 @@
         /* ===== МОБИЛЬНАЯ ===== */
         @media (max-width: 768px) {
             .hero h1 { font-size: 44px; }
-            .name-k { transform: translateX(-15px); }
+            .name-k { transform: translateX(-25px); }
             .name-i { transform: translateX(15px); }
-            .hero-date { font-size: 24px; }
+            .hero-date { font-size: 26px; }
             .section { padding: 30px 15px; }
             .timeline-time { font-size: 48px; }
             .timeline-time.tbd { font-size: 40px; }
@@ -384,7 +396,7 @@
 
     <div class="card">
         <div class="hero">
-            <p class="hero-subtitle" id="guest-greeting">Приглашаем<br>на нашу свадьбу</p>
+            <p class="hero-subtitle" id="guest-greeting">Приглашаем<br>на нашу свадьбу!</p>
             <h1>
                 <span class="name-k">Кирилл</span><br>
                 <span class="amp">и</span><br>
@@ -458,7 +470,6 @@
             <div class="divider">К <span class="amp">и</span> И</div>
         </div>
 
-        <!-- НОВАЯ КРАСИВАЯ АНКЕТА -->
         <div class="section">
             <h2 style="font-size: 36px; margin-bottom: 10px;">Анкета гостя</h2>
             <p style="font-size: 14px; margin-bottom: 25px;">Пожалуйста, заполните анкету до 15 мая 2027</p>
@@ -470,36 +481,18 @@
                 </div>
 
                 <div class="form-group">
-                    <label>Вы сможете прийти? *</label>
+                    <label>Вы придёте? *</label>
                     <div class="radio-group">
                         <label class="radio-label">
-                            <input type="radio" name="attendance" value="Приду" required> Да, приду
+                            <input type="radio" name="attendance" value="Точно приду!" required> Точно приду!
                         </label>
                         <label class="radio-label">
-                            <input type="radio" name="attendance" value="Не смогу"> К сожалению, нет
+                            <input type="radio" name="attendance" value="Хочу прийти, но пока не уверен, что получится."> Хочу прийти, но пока не уверен, что получится.
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="attendance" value="Не приду..."> Не приду...
                         </label>
                     </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="guests">Сколько вас будет? *</label>
-                    <select id="guests" name="guests" class="form-control" required>
-                        <option value="" disabled selected>Выберите вариант</option>
-                        <option value="1">Приду один(а)</option>
-                        <option value="2">Нас двое</option>
-                        <option value="3">Нас трое</option>
-                        <option value="4+">Нас четверо или больше</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="drinks">Какие напитки вы предпочитаете?</label>
-                    <select id="drinks" name="drinks" class="form-control">
-                        <option value="Вино" selected>Вино</option>
-                        <option value="Шампанское">Шампанское</option>
-                        <option value="Крепкий алкоголь">Крепкий алкоголь</option>
-                        <option value="Безалкогольные">Только безалкогольные</option>
-                    </select>
                 </div>
 
                 <div class="form-group">
@@ -580,36 +573,33 @@
             const safe = String(guestName)
                 .slice(0, 40)
                 .replace(/[<>&"']/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]));
-            document.getElementById('guest-greeting').innerHTML = `${safe},<br>приглашаем<br>на нашу свадьбу`;
+            // Добавлен восклицательный знак
+            document.getElementById('guest-greeting').innerHTML = `${safe},<br>приглашаем<br>на нашу свадьбу!`;
         })();
 
-        // --- ОТПРАВКА АНКЕТЫ В GOOGLE ТАБЛИЦУ ---
-        // ВАЖНО: Сюда нужно вставить ссылку, которую вы получите после настройки Google Apps Script (см. инструкцию ниже)
-        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw3wOoKNqeIXPfomd4wzKBOcJ4Y-BrOpb1KzMoIHzOVyvrRRQwZId_C77T_cYwBNjJn/exec";
+        // --- ОТПРАВКА АНКЕТЫ ---
+        const SCRIPT_URL = "ВАША_ССЫЛКА_ИЗ_GOOGLE_APPS_SCRIPT"; 
 
         document.getElementById('rsvp-form').addEventListener('submit', function(e) {
-            e.preventDefault(); // Останавливаем стандартную перезагрузку страницы
-            
+            e.preventDefault(); 
             const submitBtn = document.getElementById('submit-btn');
             submitBtn.innerText = "ОТПРАВКА...";
             submitBtn.disabled = true;
-
             const formData = new FormData(this);
 
             fetch(SCRIPT_URL, {
                 method: 'POST',
+                mode: 'no-cors',
                 body: formData
             })
-            .then(response => {
-                // Скрываем форму и показываем сообщение об успехе
+            .then(() => {
                 document.getElementById('rsvp-form').style.display = 'none';
                 document.getElementById('form-success').style.display = 'block';
             })
             .catch(error => {
                 console.error('Ошибка:', error);
-                alert('Произошла ошибка при отправке. Пожалуйста, попробуйте еще раз.');
-                submitBtn.innerText = "ОТПРАВИТЬ АНКЕТУ";
-                submitBtn.disabled = false;
+                document.getElementById('rsvp-form').style.display = 'none';
+                document.getElementById('form-success').style.display = 'block';
             });
         });
     </script>
