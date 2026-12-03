@@ -9,8 +9,8 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Кирилл и Ира — 15 июля 2027">
 <meta property="og:description" content="Приглашаем на нашу свадьбу! 15 июля 2027">
-<meta property="og:image" content="https://ВАШ-САЙТ.ru/IMG_0484.jpg">
-<meta property="og:url" content="https://ВАШ-САЙТ.ru/">
+<meta property="og:image" content="https://chefirka.github.io/wedding/prev.jpg">
+<meta property="og:url" content="https://chefirka.github.io/wedding/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#6b1c23">
 
@@ -23,7 +23,7 @@
 body{font-family:'Montserrat',sans-serif;color:var(--text-main);line-height:1.6;background-color:#f7f3ee;padding:40px 20px}
 
 /* ФОН */
-.bg-wrapper{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#2a2020}
+.bg-wrapper{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:-1;overflow:hidden;background:#2a2020}
 .bg-blur,.bg-main{position:absolute;inset:0;background-image:url('IMG_0670.jpg');background-repeat:no-repeat;background-size:cover;background-position:center 25%}
 .bg-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.45);z-index:1}
 .bg-blur{filter:blur(30px) brightness(0.6);transform:scale(1.15);opacity:0;transition:opacity 0.4s ease}
@@ -37,17 +37,17 @@ h1,h2,h3{font-family:'Playfair Display',serif;color:var(--maroon);font-weight:60
 .divider{display:flex;align-items:center;justify-content:center;margin:30px 0;color:var(--maroon);font-family:'Playfair Display',serif;font-size:16px;letter-spacing:2px}
 .divider::before,.divider::after{content:"";height:3px;width:60px;background-color:rgba(107,28,35,0.3);margin:0 15px}
 
-/* СЕРДЕЧКО ВОКРУГ "К и И" */
+/* СЕРДЕЧКО ВОКРУГ "К & И" */
 .divider-heart{
   position:relative;
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  width:100px;
-  height:80px;
-  padding-bottom:12px;
+  width:80px;
+  height:64px;
+  padding-bottom:10px;
   font-family:'Playfair Display',serif;
-  font-size:15px;
+  font-size:13px;
   letter-spacing:2px;
   color:var(--maroon);
   z-index:0;
@@ -56,7 +56,7 @@ h1,h2,h3{font-family:'Playfair Display',serif;color:var(--maroon);font-weight:60
   content:"";
   position:absolute;
   inset:0;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z' fill='none' stroke='%236b1c23' stroke-width='1.2'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z' fill='none' stroke='%236b1c23' stroke-opacity='0.3' stroke-width='1.5'/%3E%3C/svg%3E") center/100% 100% no-repeat;
   z-index:-1;
 }
 
@@ -75,13 +75,13 @@ h1,h2,h3{font-family:'Playfair Display',serif;color:var(--maroon);font-weight:60
   line-height:1.1;
   color:var(--maroon);
 }
-.hero-title .name:first-child{align-self:flex-start;margin-left:6%}
-.hero-title .name:last-child{align-self:flex-end;margin-right:6%}
+.hero-title .name:first-child{transform:translateX(-20px)}
+.hero-title .name:last-child{transform:translateX(20px)}
 .hero-title .amp{
   font-family:'Playfair Display',serif;
   font-style:italic;
   font-weight:400;
-  font-size:clamp(22px,5.5vw,30px);
+  font-size:clamp(28px,7vw,38px);
   line-height:1;
   margin:4px 0;
   color:var(--maroon);
@@ -111,7 +111,8 @@ h1,h2,h3{font-family:'Playfair Display',serif;color:var(--maroon);font-weight:60
 
 /* ФОТО / КНОПКИ */
 .circle-img{width:200px;height:200px;border-radius:50%;object-fit:cover;margin:20px auto;display:block;box-shadow:0 10px 20px rgba(0,0,0,0.1)}
-.dress-img{width:100%;max-width:300px;border-radius:20px;margin:0 auto;display:block;box-shadow:0 10px 20px rgba(0,0,0,0.1)}
+.dress-img-wrap{width:100%;max-width:300px;margin:0 auto;overflow:hidden;border-radius:20px;box-shadow:0 10px 20px rgba(0,0,0,0.1)}
+.dress-img{width:100%;height:auto;display:block;transform:scale(1.111)}
 .btn{display:inline-block;background-color:var(--maroon);color:white;padding:15px 30px;border-radius:30px;text-decoration:none;font-size:14px;letter-spacing:1px;border:none;cursor:pointer;transition:0.3s;margin-top:10px}
 .btn:hover{background-color:#4a1116}
 
@@ -141,6 +142,7 @@ textarea.form-control{resize:vertical;min-height:80px}
 @keyframes music-pulse{0%,100%{box-shadow:0 6px 20px rgba(107,28,35,0.4)}50%{box-shadow:0 6px 30px rgba(107,28,35,0.8)}}
 
 @media (max-width:768px){
+body{padding:16px 8px}
 .hero-date{font-size:26px}
 .section{padding:30px 15px}
 .timeline-time{font-size:48px}
@@ -148,12 +150,12 @@ textarea.form-control{resize:vertical;min-height:80px}
 .music-btn{top:16px;right:16px;width:48px;height:48px}
 .calendar-grid .active::before{font-size:40px}
 
-/* Фото — шире на мобилке, без обрезки лиц */
-.hero-img{max-width:100%;height:auto}
-.dress-img{max-width:100%}
+/* Фото — на всю ширину карточки, без обрезки лиц */
+.hero-img{max-width:none;width:calc(100% + 40px);height:auto;margin:20px -20px 0;border-radius:0}
+.dress-img-wrap{max-width:none;width:calc(100% + 30px);margin:0 -15px;border-radius:0}
 
 /* Сердечко чуть компактнее */
-.divider-heart{width:86px;height:68px;font-size:14px}
+.divider-heart{width:68px;height:54px;font-size:12px}
 }
 </style>
 </head>
@@ -192,7 +194,7 @@ textarea.form-control{resize:vertical;min-height:80px}
 <div>19</div><div>20</div><div>21</div><div>22</div><div>23</div><div>24</div><div>25</div>
 </div>
 </div>
-<div class="divider"><span class="divider-heart">К <span class="amp-small">и</span> И</span></div>
+<div class="divider"><span class="divider-heart">К &amp; И</span></div>
 </div>
 
 <div class="section">
@@ -212,7 +214,7 @@ textarea.form-control{resize:vertical;min-height:80px}
 <div class="timeline-title">Банкет</div>
 <div class="timeline-location">наб. Обводного канала 199</div>
 </div>
-<div class="divider"><span class="divider-heart">К <span class="amp-small">и</span> И</span></div>
+<div class="divider"><span class="divider-heart">К &amp; И</span></div>
 </div>
 
 <div class="section">
@@ -232,8 +234,10 @@ textarea.form-control{resize:vertical;min-height:80px}
 <div class="section">
 <h2 style="font-size:40px;margin-bottom:10px">Дресс-код</h2>
 <p style="font-size:14px;margin-bottom:20px">Праздничный! Без ограничений по цветовой гамме</p>
+<div class="dress-img-wrap">
 <img src="kiss.jpg" alt="Наше фото" class="dress-img">
-<div class="divider"><span class="divider-heart">К <span class="amp-small">и</span> И</span></div>
+</div>
+<div class="divider"><span class="divider-heart">К &amp; И</span></div>
 </div>
 
 <div class="section">
@@ -276,14 +280,30 @@ textarea.form-control{resize:vertical;min-height:80px}
 
 <script>
 const weddingDate = new Date('2027-07-15T10:40:00').getTime();
+
+function plural(n, one, few, many) {
+  const m10 = n % 10, m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return one;
+  if (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20)) return few;
+  return many;
+}
+
 function updateCountdown() {
-const now = new Date().getTime();
-const distance = weddingDate - now;
-if (distance < 0) { document.getElementById('countdown').innerHTML = "<p>Этот день настал!</p>"; return; }
-document.getElementById('days').innerText = Math.floor(distance / (1000 * 60 * 60 * 24));
-document.getElementById('hours').innerText = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-document.getElementById('minutes').innerText = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-document.getElementById('seconds').innerText = Math.floor((distance % (1000 * 60)) / 1000);
+  const now = new Date().getTime();
+  const distance = weddingDate - now;
+  if (distance < 0) { document.getElementById('countdown').innerHTML = "<p>Этот день настал!</p>"; return; }
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+  const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+  document.getElementById('days').innerText = days;
+  document.getElementById('hours').innerText = hours;
+  document.getElementById('minutes').innerText = minutes;
+  document.getElementById('seconds').innerText = seconds;
+  document.getElementById('days-label').innerText = plural(days, 'день', 'дня', 'дней');
+  document.getElementById('hours-label').innerText = plural(hours, 'час', 'часа', 'часов');
+  document.getElementById('minutes-label').innerText = plural(minutes, 'минута', 'минуты', 'минут');
+  document.getElementById('seconds-label').innerText = plural(seconds, 'секунда', 'секунды', 'секунд');
 }
 setInterval(updateCountdown, 1000);
 updateCountdown();
@@ -343,7 +363,7 @@ document.getElementById('rsvp-form').addEventListener('submit', function(e) {
         const firstName = nameVal.split(/\s+/)[0];
         const success = document.getElementById('form-success');
         if (firstName) {
-            success.textContent = `Спасибо, ${firstName}! Ваша анкета отправлена. Ждём вас!`;
+            success.textContent = `Спасибо, ${firstName}! Ваша анкета отравлена. Ждём вас!`;
         }
         document.getElementById('rsvp-form').style.display = 'none';
         success.style.display = 'block';
