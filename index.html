@@ -166,10 +166,10 @@ body.cover-ready .cover-loading-overlay {
   .cover-img-wrapper {
     height: 100%;
   }
-  .cover-img {
-    background-image: url('mobileprev2.jpg');
-    background-size: contain; /* ОТДАЛЯЕМ фото, чтобы влезло целиком */
-    background-position: center top;
+ .cover-img {
+    background-image: url('mobileprev.jpg');
+    background-size: 100% auto; /* <--- ВОТ ЭТО: растягивает ровно по ширине, сохраняя пропорции */
+    background-position: center top; /* Прижимает фото к верхнему краю */
     background-repeat: no-repeat;
   }
   .cover::before {
