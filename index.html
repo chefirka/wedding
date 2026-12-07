@@ -12,6 +12,7 @@
 <meta property="og:url" content="https://chefirka.github.io/wedding/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#6b1c23">
+<link rel="preload" as="image" href="IMG_0670.jpg" fetchpriority="high">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,6 +23,20 @@
 body{font-family:'Montserrat',sans-serif;color:var(--text-main);line-height:1.6;background-color:#f7f3ee;padding:40px 20px}
 
 body.locked { overflow: hidden; }
+
+/* ОВЕРЛЕЙ ЗАГРУЗКИ */
+.cover-loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: #2a2020;
+  z-index: 10000;
+  opacity: 1;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+body.cover-ready .cover-loading-overlay {
+  opacity: 0;
+}
 
 /* ОБЛОЖКА */
 .cover {
@@ -144,23 +159,23 @@ body.locked { overflow: hidden; }
   60% { transform: translateY(-4px); }
 }
 
-/* МОБИЛЬНАЯ ВЕРСИЯ ОБЛОЖКИ (возвращена как было) */
+/* МОБИЛЬНАЯ ВЕРСИЯ ОБЛОЖКИ */
 @media (max-width: 768px) {
   .cover-img-wrapper {
-    height: 80vh; /* Обрезаем нижние 20% */
+    height: 100%;
   }
   .cover-img {
-    background-size: contain; /* Отдаляем фото */
-    background-position: center top;
+    background-size: cover;
+    background-position: center 18%;
   }
   .cover-top {
-    top: 2%; /* Поднимаем текст наверх */
+    top: 2%;
   }
   .cover-bottom {
-    top: 40%; /* Поднимаем нижний блок вверх */
+    top: 40%;
   }
   .cover-names {
-    font-size: 65px; /* Слегка уменьшено */
+    font-size: 65px;
   }
   .cover-amp {
     font-size: 38px;
@@ -174,14 +189,14 @@ body.locked { overflow: hidden; }
     margin-bottom: 15px;
   }
   body {
-    background-color: #2a2020; /* Темный фон для тела */
+    background-color: #2a2020;
   }
 }
 
 /* ПК ВЕРСИЯ ОБЛОЖКИ */
 @media (min-width: 769px) {
   .cover-img {
-    background-position: center 25%; /* Синхронизировано с фоном после нажатия */
+    background-position: center 25%;
   }
   .cover-top {
     top: 2%;
@@ -195,7 +210,7 @@ body.locked { overflow: hidden; }
   .cover-date { font-size: 40px; margin-bottom: 40px; }
   .cover-btn { font-size: 22px; }
   .cover-btn svg { width: 36px; height: 36px; }
-  
+
   .tbd-note br { display: none; }
   .venue-title { font-size: 24px !important; }
 }
@@ -417,7 +432,10 @@ h3.venue-title { font-size: 16px !important; }
 }
 </style>
 </head>
-<body class="locked">
+<body class="locked cover-loading">
+
+<!-- ТЁМНЫЙ ОВЕРЛЕЙ ЗАГРУЗКИ -->
+<div id="cover-loading-overlay" class="cover-loading-overlay" aria-hidden="true"></div>
 
 <!-- ОБЛОЖКА -->
 <div id="cover" class="cover">
@@ -511,12 +529,12 @@ h3.venue-title { font-size: 16px !important; }
 
 <div class="section">
 <h2 style="font-size:36px;margin-bottom:20px">Где всё произойдёт</h2>
-<img src="Dvorec.jpg" alt="Дворец" class="circle-img">
+<img src="Dvorec.jpg" alt="Дворец бракосочетания №2" class="circle-img" loading="lazy" decoding="async">
 <h3 class="venue-title" style="font-size:18px">ДВОРЕЦ БРАКОСОЧЕТАНИЯ №2</h3>
 <p style="font-size:14px;margin:10px 0">Санкт-Петербург, ул. Фурштатская, д.52</p>
 <a href="https://yandex.ru/maps/?text=Санкт-Петербург, ул. Фурштатская, д.52" target="_blank" class="btn" style="font-size:12px;padding:10px 20px">СМОТРЕТЬ НА КАРТЕ</a>
 <div style="margin-top:40px">
-<img src="zal.jpg" alt="Лофт" class="circle-img">
+<img src="zal.jpg" alt="Лофт «Весенний на крыше»" class="circle-img" loading="lazy" decoding="async">
 <h3 class="venue-title" style="font-size:18px">ЛОФТ "ВЕСЕННИЙ НА КРЫШЕ"</h3>
 <p style="font-size:14px;margin:10px 0">Санкт-Петербург, наб. Обводного канала, д. 199</p>
 <a href="https://yandex.ru/maps/?text=Санкт-Петербург, наб. Обводного канала, д. 199" target="_blank" class="btn" style="font-size:12px;padding:10px 20px">СМОТРЕТЬ НА КАРТЕ</a>
@@ -527,7 +545,7 @@ h3.venue-title { font-size: 16px !important; }
 <h2 style="font-size:40px;margin-bottom:10px">Дресс-код</h2>
 <p style="font-size:14px;margin-bottom:20px">Праздничный! Без ограничений по цветовой гамме</p>
 <div class="dress-img-wrap">
-<img src="kiss.jpg" alt="Наше фото" class="dress-img">
+<img src="kiss.jpg" alt="Кирилл и Ира" class="dress-img" loading="lazy" decoding="async">
 </div>
 <div class="divider"><span class="divider-heart">К <span class="amp-classic">&amp;</span> И</span></div>
 </div>
@@ -544,7 +562,7 @@ h3.venue-title { font-size: 16px !important; }
 <form id="rsvp-form" class="rsvp-form">
 <div class="form-group">
 <label for="name">Ваши имя и фамилия *</label>
-<input type="text" id="name" name="name" class="form-control" required placeholder="Петя Васечкин">
+<input type="text" id="name" name="name" class="form-control" required placeholder="Петя Васечкин" autocomplete="name">
 </div>
 <div class="form-group">
 <label>Вы придёте? *</label>
@@ -577,13 +595,29 @@ h3.venue-title { font-size: 16px !important; }
 </div>
 
 <script>
-// Обложка
+// Обложка: ждём загрузку фото и шрифтов, потом плавно показываем
+(function () {
+    const pre = new Image();
+    pre.src = 'IMG_0670.jpg';
+    const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
+    Promise.race([
+        Promise.all([pre.decode().catch(() => {}), fontsReady]),
+        new Promise(r => setTimeout(r, 2500))
+    ]).then(() => {
+        document.body.classList.add('cover-ready');
+        document.body.classList.remove('cover-loading');
+    });
+})();
+
+// Обложка: кнопки открытия/закрытия
 document.addEventListener('DOMContentLoaded', () => {
     const cover = document.getElementById('cover');
     const openBtn = document.getElementById('open-btn');
     const backBtn = document.getElementById('back-btn');
-    
+
     openBtn.addEventListener('click', () => {
+        // страховка: если гость кликнул раньше, чем прогрузилось фото
+        document.body.classList.add('cover-ready');
         cover.style.opacity = '0';
         document.body.classList.remove('locked');
         setTimeout(() => {
@@ -619,12 +653,12 @@ function updateCountdown() {
   const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
   const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
   const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-  
+
   document.getElementById('days').innerText = days;
   document.getElementById('hours').innerText = hours;
   document.getElementById('minutes').innerText = minutes;
   document.getElementById('seconds').innerText = seconds;
-  
+
   document.getElementById('days-label').innerText = plural(days, 'день', 'дня', 'дней');
   document.getElementById('hours-label').innerText = plural(hours, 'час', 'часа', 'часов');
   document.getElementById('minutes-label').innerText = plural(minutes, 'минуту', 'минуты', 'минут');
@@ -643,12 +677,20 @@ let playing = false;
 const PLAY_PATH = 'M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z';
 const PAUSE_PATH = 'M6 19h4V5H6v14zm8-14v14h4V5h-4z';
 btn.addEventListener('click', () => {
-if (playing) {
-audio.pause(); icon.innerHTML = `<path d="${PLAY_PATH}"/>`; btn.classList.remove('playing');
-} else {
-audio.play().then(() => { icon.innerHTML = `<path d="${PAUSE_PATH}"/>`; btn.classList.add('playing'); }).catch(err => console.error("Ошибка воспроизведения:", err));
-}
-playing = !playing;
+    if (playing) {
+        audio.pause();
+        icon.innerHTML = `<path d="${PLAY_PATH}"/>`;
+        btn.classList.remove('playing');
+        btn.setAttribute('aria-pressed', 'false');
+        playing = false;
+    } else {
+        audio.play().then(() => {
+            icon.innerHTML = `<path d="${PAUSE_PATH}"/>`;
+            btn.classList.add('playing');
+            btn.setAttribute('aria-pressed', 'true');
+            playing = true;
+        }).catch(err => console.error("Ошибка воспроизведения:", err));
+    }
 });
 })();
 
@@ -693,33 +735,47 @@ greetingEl.innerHTML = `<span style="color:var(--maroon); font-weight:600;">${pr
 
 // Отправка формы
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw3wOoKNqeIXPfomd4wzKBOcJ4Y-BrOpb1KzMoIHzOVyvrRRQwZId_C77T_cYwBNjJn/exec";
-document.getElementById('rsvp-form').addEventListener('submit', function(e) {
+
+document.getElementById('rsvp-form').addEventListener('submit', async function(e) {
     e.preventDefault();
+    const form = this;
     const submitBtn = document.getElementById('submit-btn');
     submitBtn.innerText = "ОТПРАВКА...";
     submitBtn.disabled = true;
-    let iframe = document.getElementById('hidden_iframe');
-    if (!iframe) {
-        iframe = document.createElement('iframe');
-        iframe.name = 'hidden_iframe';
-        iframe.id = 'hidden_iframe';
-        iframe.style.display = 'none';
-        document.body.appendChild(iframe);
-    }
-    this.action = SCRIPT_URL;
-    this.method = 'POST';
-    this.target = 'hidden_iframe';
-    this.submit();
-    setTimeout(() => {
+
+    // Apps Script ожидает form-urlencoded — собираем вручную
+    const fd = new FormData(form);
+    const params = new URLSearchParams();
+    for (const [k, v] of fd) params.append(k, v);
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10000);
+
+    try {
+        await fetch(SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: params.toString(),
+            signal: controller.signal
+        });
+        clearTimeout(timer);
+
         const nameVal = document.getElementById('name').value.trim();
         const firstName = nameVal.split(/\s+/)[0];
         const success = document.getElementById('form-success');
-        if (firstName) {
-            success.textContent = `Спасибо, ${firstName}! Ваша анкета отправлена. Ждём вас!`;
-        }
-        document.getElementById('rsvp-form').style.display = 'none';
+        success.textContent = firstName
+            ? `Спасибо, ${firstName}! Ваша анкета отправлена. Ждём вас!`
+            : `Спасибо! Ваша анкета отправлена. Ждём вас!`;
+        form.style.display = 'none';
         success.style.display = 'block';
-    }, 500);
+    } catch (err) {
+        clearTimeout(timer);
+        submitBtn.disabled = false;
+        submitBtn.innerText = "ОТПРАВИТЬ АНКЕТУ";
+        alert('Не удалось отправить анкету. Проверьте интернет и попробуйте ещё раз — или напишите нам напрямую.');
+        console.error('RSVP error:', err);
+    }
 });
 </script>
 </body>
