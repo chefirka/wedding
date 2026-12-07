@@ -163,30 +163,27 @@ body.cover-ready .cover-loading-overlay {
 
 /* МОБИЛЬНАЯ ВЕРСИЯ ОБЛОЖКИ */
 @media (max-width: 768px) {
-  /* 1. Подставляем новое фото и заполняем экран */
   .cover-img-wrapper {
-    height: 100%; /* Убирает черную полосу, растягивая на весь экран */
+    height: 100%;
   }
   .cover-img {
-    background-image: url('mobileprev.jpg'); /* Новое фото */
-    background-size: cover; /* Заполняет экран целиком */
+    background-image: url('mobileprev.jpg');
+    background-size: contain; /* ОТДАЛЯЕМ фото, чтобы влезло целиком */
     background-position: center top;
+    background-repeat: no-repeat;
   }
   .cover::before {
-    background-image: url('mobileprev.jpg'); /* Меняем фото и для размытого фона обложки */
+    background-image: url('mobileprev.jpg');
   }
-  
-  /* 2. Подставляем новое фото для фона самого сайта (после нажатия "Открыть") */
   .bg-main, .bg-blur {
     background-image: url('mobileprev.jpg');
   }
-
-  /* 3. Позиционирование текста */
+  
   .cover-top {
-    top: 5%; /* Чуть опустим, если нужно */
+    top: 5%;
   }
   .cover-bottom {
-    top: 55%; /* Ставим дату и кнопку ровно по центру */
+    top: 55%;
   }
   .cover-names {
     font-size: 65px;
@@ -202,17 +199,24 @@ body.cover-ready .cover-loading-overlay {
     font-size: 11px;
     margin-bottom: 15px;
   }
-}
   body {
     background-color: #2a2020;
   }
-}
+} /* <--- Вот здесь та самая скобка, которая раньше стояла не на месте */
 
 /* ПК ВЕРСИЯ ОБЛОЖКИ */
 @media (min-width: 769px) {
   .cover-img {
+    background-image: url('IMG_0670.jpg') !important; /* Принудительно возвращаем фото для ПК */
     background-position: center 25%;
   }
+  .cover::before {
+    background-image: url('IMG_0670.jpg') !important; /* И для размытого фона ПК */
+  }
+  .bg-main, .bg-blur {
+    background-image: url('IMG_0670.jpg') !important; /* И для основного фона ПК */
+  }
+
   .cover-top {
     top: 2%;
   }
@@ -229,7 +233,7 @@ body.cover-ready .cover-loading-overlay {
   .tbd-note br { display: none; }
   .venue-title { font-size: 24px !important; }
 }
-
+  
 .hero { display: none; }
 
 /* КНОПКА ВОЗВРАТА */
