@@ -573,9 +573,24 @@ h3.venue-title { font-size: 16px !important; }
 <label class="radio-label"><input type="radio" name="attendance" value="Не приду..."> Не приду...</label>
 </div>
 </div>
+
+<div class="form-group">
+<label>Какую часть вы посетите? *</label>
+<div class="radio-group">
+<label class="radio-label"><input type="radio" name="event_part" value="И в загс, и на банкет" required> И в загс, и на банкет</label>
+<label class="radio-label"><input type="radio" name="event_part" value="Только в загс"> Только в загс</label>
+<label class="radio-label"><input type="radio" name="event_part" value="Только на банкет"> Только на банкет</label>
+</div>
+</div>
+
+<div class="form-group">
+<label for="alcohol">Предпочитаемый алкоголь (если пьёте)</label>
+<input type="text" id="alcohol" name="alcohol" class="form-control" placeholder="Например: шампанское, вино, виски, грибное пиво, без алкоголя">
+</div>
+
 <div class="form-group">
 <label for="comments">Пожелания по еде или аллергии</label>
-<textarea id="comments" name="comments" class="form-control" placeholder="Например: вегетарианское меню, аллергия на орехи, непереносимость сыра..."></textarea>
+<textarea id="comments" name="comments" class="form-control" placeholder="Например: вегетарианское меню, непереносимость сыра, латте только на миндальном..."></textarea>
 </div>
 <button type="submit" class="btn form-submit" id="submit-btn">ОТПРАВИТЬ АНКЕТУ</button>
 </form>
