@@ -45,7 +45,7 @@ body.cover-ready .cover-loading-overlay {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: transparent;
+  background: #2a2020; /* <--- ДОБАВЬ ЭТУ СТРОКУ */
   color: #fff;
   text-align: center;
   transition: opacity 0.8s ease;
@@ -629,15 +629,23 @@ h3.venue-title { font-size: 16px !important; }
 </div>
 
 <script>
-// Обложка: ждём загрузку фото и шрифтов, потом плавно показываем
+// Обложка: честно ждём загрузку фото и шрифтов
 (function () {
     const pre = new Image();
     const isMobile = window.innerWidth <= 768;
-    pre.src = isMobile ? 'mobileprev2.jpg' : 'IMG_0670.jpg';
+    pre.src = isMobile ? 'mobileprev.jpg' : 'IMG_0670.jpg';
+    
+    const imgLoaded = new Promise(resolve => {
+        pre.onload = resolve;
+        pre.onerror = resolve; // Если фото не найдено, всё равно покажем сайт
+        if (pre.complete) resolve();
+    });
+
     const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
+    
     Promise.race([
-        Promise.all([pre.decode().catch(() => {}), fontsReady]),
-        new Promise(r => setTimeout(r, 2500))
+        Promise.all([imgLoaded, fontsReady]),
+        new Promise(r => setTimeout(r, 3500)) // Увеличили страховку до 3.5 сек
     ]).then(() => {
         document.body.classList.add('cover-ready');
         document.body.classList.remove('cover-loading');
