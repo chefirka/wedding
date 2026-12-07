@@ -13,7 +13,8 @@
 <meta property="og:url" content="https://chefirka.github.io/wedding/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#6b1c23">
-<link rel="preload" as="image" href="IMG_0670.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="IMG_0670.jpg" media="(min-width: 769px)" fetchpriority="high">
+<link rel="preload" as="image" href="mobileprev.jpg" media="(max-width: 768px)" fetchpriority="high">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -162,40 +163,30 @@ body.cover-ready .cover-loading-overlay {
 
 /* МОБИЛЬНАЯ ВЕРСИЯ ОБЛОЖКИ */
 @media (max-width: 768px) {
-  /* 1. Лечим черную полосу от Safari/Chrome */
-  html {
-    background-color: #2a2020;
-    overscroll-behavior-y: none; /* Запрещает "оттягивание" страницы */
-  }
-  body {
-    background-color: #2a2020;
-  }
-  .bg-wrapper {
-    position: fixed;
-    inset: 0; /* Это надежнее, чем 100vh */
-  }
-
-  /* 2. Настройки обложки */
+  /* 1. Подставляем новое фото и заполняем экран */
   .cover-img-wrapper {
-    height: 100%;
+    height: 100%; /* Убирает черную полосу, растягивая на весь экран */
   }
   .cover-img {
-    background-size: contain; /* Оставляем отдаление, как ты просил */
+    background-image: url('mobileprev.jpg'); /* Новое фото */
+    background-size: cover; /* Заполняет экран целиком */
     background-position: center top;
-    background-repeat: no-repeat;
-    background-color: #2a2020; /* Закрашиваем пустоту под фото в цвет фона */
+  }
+  .cover::before {
+    background-image: url('mobileprev.jpg'); /* Меняем фото и для размытого фона обложки */
   }
   
-  /* 3. Делаем размытый фон чуть светлее, чтобы он не выглядел как черная дыра */
-  .cover::before {
-    filter: blur(20px) brightness(0.6) !important; 
+  /* 2. Подставляем новое фото для фона самого сайта (после нажатия "Открыть") */
+  .bg-main, .bg-blur {
+    background-image: url('mobileprev.jpg');
   }
 
+  /* 3. Позиционирование текста */
   .cover-top {
-    top: 2%;
+    top: 5%; /* Чуть опустим, если нужно */
   }
   .cover-bottom {
-    top: 58%;
+    top: 55%; /* Ставим дату и кнопку ровно по центру */
   }
   .cover-names {
     font-size: 65px;
@@ -637,7 +628,8 @@ h3.venue-title { font-size: 16px !important; }
 // Обложка: ждём загрузку фото и шрифтов, потом плавно показываем
 (function () {
     const pre = new Image();
-    pre.src = 'IMG_0670.jpg';
+    const isMobile = window.innerWidth <= 768;
+    pre.src = isMobile ? 'mobileprev.jpg' : 'IMG_0670.jpg';
     const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
     Promise.race([
         Promise.all([pre.decode().catch(() => {}), fontsReady]),
