@@ -162,19 +162,40 @@ body.cover-ready .cover-loading-overlay {
 
 /* МОБИЛЬНАЯ ВЕРСИЯ ОБЛОЖКИ */
 @media (max-width: 768px) {
+  /* 1. Лечим черную полосу от Safari/Chrome */
+  html {
+    background-color: #2a2020;
+    overscroll-behavior-y: none; /* Запрещает "оттягивание" страницы */
+  }
+  body {
+    background-color: #2a2020;
+  }
+  .bg-wrapper {
+    position: fixed;
+    inset: 0; /* Это надежнее, чем 100vh */
+  }
+
+  /* 2. Настройки обложки */
   .cover-img-wrapper {
     height: 100%;
   }
   .cover-img {
-    background-size: contain; /* Отдаляем фото, чтобы влезло целиком */
-    background-position: center top; /* Прижимаем к верху */
+    background-size: contain; /* Оставляем отдаление, как ты просил */
+    background-position: center top;
     background-repeat: no-repeat;
+    background-color: #2a2020; /* Закрашиваем пустоту под фото в цвет фона */
   }
+  
+  /* 3. Делаем размытый фон чуть светлее, чтобы он не выглядел как черная дыра */
+  .cover::before {
+    filter: blur(20px) brightness(0.6) !important; 
+  }
+
   .cover-top {
     top: 2%;
   }
   .cover-bottom {
-    top: 58%; /* Опускаем ниже (7/12 от верха) */
+    top: 58%;
   }
   .cover-names {
     font-size: 65px;
@@ -183,13 +204,14 @@ body.cover-ready .cover-loading-overlay {
     font-size: 38px;
   }
   .cover-date {
-    font-size: 20px; /* Увеличили шрифт (было 18px) */
+    font-size: 20px;
     margin-bottom: 25px;
   }
   .cover-subtitle {
     font-size: 11px;
     margin-bottom: 15px;
   }
+}
   body {
     background-color: #2a2020;
   }
@@ -586,7 +608,7 @@ h3.venue-title { font-size: 16px !important; }
 
 <div class="form-group">
 <label for="alcohol">Предпочитаемый алкоголь</label>
-<textarea id="alcohol" name="alcohol" class="form-control" placeholder="Например: шампанское, вино, виски, грибное пиво, коктейли, без алкоголя"></textarea>
+<textarea id="alcohol" name="alcohol" class="form-control" placeholder="Например: шампанское, вино, виски, грибное пиво, коктейли, без алкоголя..."></textarea>
 </div>
 
 <div class="form-group">
@@ -757,7 +779,7 @@ document.getElementById('rsvp-form').addEventListener('submit', async function(e
     e.preventDefault();
     const form = this;
     const submitBtn = document.getElementById('submit-btn');
-    submitBtn.innerText = "ОТПРАВКА...";
+    submitBtn.innerText = "ОТПРАВКА (может занять время)... ";
     submitBtn.disabled = true;
 
     // Apps Script ожидает form-urlencoded — собираем вручную
