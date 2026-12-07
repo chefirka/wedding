@@ -166,14 +166,15 @@ body.cover-ready .cover-loading-overlay {
     height: 100%;
   }
   .cover-img {
-    background-size: cover;
-    background-position: center 18%;
+    background-size: contain; /* Отдаляем фото, чтобы влезло целиком */
+    background-position: center top; /* Прижимаем к верху */
+    background-repeat: no-repeat;
   }
   .cover-top {
     top: 2%;
   }
   .cover-bottom {
-    top: 40%;
+    top: 58%; /* Опускаем ниже (7/12 от верха) */
   }
   .cover-names {
     font-size: 65px;
@@ -182,7 +183,7 @@ body.cover-ready .cover-loading-overlay {
     font-size: 38px;
   }
   .cover-date {
-    font-size: 18px;
+    font-size: 20px; /* Увеличили шрифт (было 18px) */
     margin-bottom: 25px;
   }
   .cover-subtitle {
@@ -569,15 +570,15 @@ h3.venue-title { font-size: 16px !important; }
 <label>Вы придёте? *</label>
 <div class="radio-group">
 <label class="radio-label"><input type="radio" name="attendance" value="Точно приду!" required> Точно приду!</label>
-<label class="radio-label"><input type="radio" name="attendance" value="Хочу прийти, но пока не уверен, что получится."> Хочу прийти, но пока не уверен, что получится.</label>
+<label class="radio-label"><input type="radio" name="attendance" value="Хочу прийти, но пока не уверен, что получится."> Хочу прийти, но пока не уверен.</label>
 <label class="radio-label"><input type="radio" name="attendance" value="Не приду..."> Не приду...</label>
 </div>
 </div>
 
 <div class="form-group">
-<label>Какую часть вы посетите? *</label>
+<label>На какую часть вы придёте?</label>
 <div class="radio-group">
-<label class="radio-label"><input type="radio" name="event_part" value="И в загс, и на банкет" required> И в загс, и на банкет</label>
+<label class="radio-label"><input type="radio" name="event_part" value="И в загс, и на банкет"> И в загс, и на банкет</label>
 <label class="radio-label"><input type="radio" name="event_part" value="Только в загс"> Только в загс</label>
 <label class="radio-label"><input type="radio" name="event_part" value="Только на банкет"> Только на банкет</label>
 </div>
